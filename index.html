@@ -1540,11 +1540,11 @@
       const history = [];
       const trayMarbles = [];
 
-      // Pin layout inspired by Taiwanese night-market machines & video reference:
-      // 10 curved arch orange-red capped pins + 5 upper deflectors + 60 slender steel nails (~40px spacing) + 11 chute tips
+      // Pin layout with guaranteed >= 24px clearance from all walls & neighboring pins (no ball pinching):
+      // 9 curved arch orange-red pins + 5 upper deflectors + 53 slender steel nails + 11 chute tips
       const pegs = [];
-      for (let k = 0; k < 10; k++) {
-        const t = 0.22 + (k / 9) * 0.66;
+      for (let k = 0; k < 9; k++) {
+        const t = 0.22 + (k / 8) * 0.64;
         const ang = Math.PI * t;
         pegs.push({
           x: Math.round((CX + Math.cos(ang) * (RX - 44)) * 10) / 10,
@@ -1558,8 +1558,9 @@
         pegs.push({ x, y, r: 4.6, kind: "red", hitFlash: 0 });
       }
       for (const [rowIdx, y] of [244, 302, 360, 418, 476].entries()) {
-        const startX = rowIdx % 2 === 0 ? 48 : 68;
-        for (let x = startX; x <= 512; x += 40) {
+        const startX = rowIdx % 2 === 0 ? 60 : 82;
+        const endX = rowIdx % 2 === 0 ? 500 : 478;
+        for (let x = startX; x <= endX; x += 44) {
           pegs.push({ x, y, r: 3.2, kind: "steel", hitFlash: 0 });
         }
       }
@@ -1878,17 +1879,17 @@
               noDropFrames = 0;
             } else {
               noDropFrames += dt;
-              if (noDropFrames > 65) {
-                ball.vx += (ball.x < 280 ? 1.6 : -1.6);
-                ball.vy += 1.0;
-                noDropFrames = 32;
+              if (noDropFrames > 55) {
+                ball.vx += (ball.x < 280 ? 2.0 : -2.0);
+                ball.vy = Math.max(ball.vy, 2.0);
+                noDropFrames = 25;
               }
             }
             if (Math.abs(ball.vx) + Math.abs(ball.vy) < .35) {
               stallFrames += dt;
-              if (stallFrames > 14) {
-                ball.vx += (Math.random() < .5 ? -1 : 1) * 1.5;
-                ball.vy += .8;
+              if (stallFrames > 12) {
+                ball.vx += (ball.x < 280 ? 1.8 : -1.8);
+                ball.vy += 1.2;
                 stallFrames = 0;
               }
             } else {
@@ -1928,6 +1929,33 @@
         if (!ball.clearedGate && ball.x < 524 && ball.y < 160) {
           ball.clearedGate = true;
           gateAngle = .55;
+        }
+
+        // Resolve nail & divider-cap collisions BEFORE wall bounds so nails can't push ball out of walls
+        if (ball.clearedGate && ball.y < CHUTE_TOP + 12) {
+          for (const p of pegs) {
+            const dx = ball.x - p.x;
+            const dy = ball.y - p.y;
+            const min = ball.r + p.r;
+            const d2 = dx * dx + dy * dy;
+            if (d2 > 0 && d2 < min * min) {
+              const d = Math.sqrt(d2);
+              const nx = dx / d;
+              const ny = dy / d;
+              const overlap = min - d;
+              ball.x += nx * overlap;
+              ball.y += ny * overlap;
+              const dot = ball.vx * nx + ball.vy * ny;
+              if (dot < 0) {
+                const bounce = p.kind === "red" ? 1.54 : 1.48;
+                ball.vx -= bounce * dot * nx;
+                ball.vy -= bounce * dot * ny;
+                ball.vx += (Math.random() - .5) * .45;
+                p.hitFlash = 1;
+                tone(p.kind === "red" ? 560 + Math.random() * 140 : 440 + Math.random() * 180, .022, "triangle", .015);
+              }
+            }
+          }
         }
 
         // Outer arch / walls
@@ -1979,33 +2007,6 @@
         // Fallback safety if weak shot ever dropped back inside launch lane
         if (!ball.clearedGate && ball.y > 635 && ball.vy > 0) {
           ball.vy = -35.4;
-        }
-
-        // Tighter nail & divider-cap collisions
-        if (ball.clearedGate && ball.y < CHUTE_TOP + 12) {
-          for (const p of pegs) {
-            const dx = ball.x - p.x;
-            const dy = ball.y - p.y;
-            const min = ball.r + p.r;
-            const d2 = dx * dx + dy * dy;
-            if (d2 > 0 && d2 < min * min) {
-              const d = Math.sqrt(d2);
-              const nx = dx / d;
-              const ny = dy / d;
-              const overlap = min - d;
-              ball.x += nx * overlap;
-              ball.y += ny * overlap;
-              const dot = ball.vx * nx + ball.vy * ny;
-              if (dot < 0) {
-                const bounce = p.kind === "red" ? 1.54 : 1.48;
-                ball.vx -= bounce * dot * nx;
-                ball.vy -= bounce * dot * ny;
-                ball.vx += (Math.random() - .5) * .45;
-                p.hitFlash = 1;
-                tone(p.kind === "red" ? 560 + Math.random() * 140 : 440 + Math.random() * 180, .022, "triangle", .015);
-              }
-            }
-          }
         }
 
         // Guide inside 12 orange-yellow chutes
