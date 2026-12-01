@@ -1,0 +1,2477 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e0b2b" />
+  <title>跑燈倍數型夜市彈珠台｜五關挑戰</title>
+  <style>
+    :root {
+      --ink: #fff9e6;
+      --muted: #e3cef7;
+      --cab-yellow: #ffd217;
+      --cab-yellow-deep: #e2a400;
+      --cab-yellow-hi: #fff176;
+      --pink-tray: #f26390;
+      --pink-tray-deep: #bd2d5b;
+      --panel: rgba(28, 10, 44, .88);
+      --gold: #ffd838;
+      --green: #59ee8d;
+      --red-led: #ff2b3a;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: ui-rounded, "SF Pro Rounded", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(255, 196, 46, .20), transparent 28rem),
+        radial-gradient(circle at 82% 24%, rgba(255, 68, 152, .22), transparent 30rem),
+        radial-gradient(circle at 50% 95%, rgba(45, 229, 225, .14), transparent 34rem),
+        linear-gradient(155deg, #160724, #2b1143 52%, #13051e);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      background-image: radial-gradient(circle, #ffe49c 1px, transparent 1.6px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(to bottom, #000, transparent 78%);
+    }
+    button { font: inherit; }
+
+    .app {
+      width: min(1360px, 100%);
+      min-height: 100dvh;
+      margin: auto;
+      padding: 16px clamp(12px, 2.5vw, 32px) 36px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 14px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 46px; height: 46px; display: grid; place-items: center;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 34% 30%, #ffffff 0 15%, #dce7f5 42%, #72859c 85%, #374557 100%);
+      border: 3px solid var(--cab-yellow);
+      box-shadow: 0 5px 0 #a36a00, 0 10px 24px rgba(0,0,0,.45);
+      position: relative;
+    }
+    .brand-mark::after {
+      content: "";
+      width: 10px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.9);
+      position: absolute; top: 8px; left: 9px;
+      transform: rotate(-28deg);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.18rem, 2.4vw, 1.85rem);
+      letter-spacing: .04em;
+      text-shadow: 0 2px 10px rgba(0,0,0,.45);
+    }
+    .subtitle { margin: 3px 0 0; color: var(--muted); font-size: .88rem; }
+    .header-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      min-width: 44px; min-height: 40px; padding: 0 13px;
+      color: var(--ink); border: 1px solid rgba(255,220,120,.26);
+      border-radius: 12px; background: rgba(255,255,255,.08); cursor: pointer;
+      font-weight: 800;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,.15); }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 370px);
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* === Taiwan Night Market Cabinet Wrapper === */
+    .machine-shell {
+      position: relative;
+      width: min(720px, 100%);
+      margin: 0 auto;
+      padding-bottom: 102px; /* Space for protruding pink catch bowl & full plunger pull travel */
+      user-select: none;
+    }
+
+    .cabinet-body {
+      position: relative;
+      display: grid;
+      grid-template-columns: clamp(11px, 1.9vw, 17px) minmax(0, 1fr) clamp(11px, 1.9vw, 17px);
+      border-radius: 22px 22px 16px 16px;
+      background: linear-gradient(180deg, #ffe74c, var(--cab-yellow) 25%, #f7bc00 85%, #d69600 100%);
+      box-shadow:
+        0 22px 58px rgba(0,0,0,.58),
+        0 6px 0 #9f6a00,
+        inset 0 2px 0 rgba(255,255,255,.75);
+      overflow: hidden;
+    }
+
+    /* Rainbow glossy vertical side rails like real Taiwan night-market cabinets */
+    .rainbow-rail {
+      position: relative;
+      background: repeating-linear-gradient(
+        180deg,
+        #ff223a 0px,
+        #ff8800 18px,
+        #ffe600 36px,
+        #2bd858 54px,
+        #16d3ec 72px,
+        #3267ff 90px,
+        #ad34ff 108px,
+        #ff223a 126px
+      );
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.18);
+    }
+    .rainbow-rail::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(255,255,255,.55) 0%,
+        rgba(255,255,255,.15) 35%,
+        rgba(0,0,0,.12) 70%,
+        rgba(0,0,0,.32) 100%
+      );
+      pointer-events: none;
+    }
+
+    .cabinet-core {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #ffe347, var(--cab-yellow) 16%, #ffc700 88%, #e6a600 100%);
+    }
+
+    /* Yellow Cabinet Hood Roof */
+    .cabinet-hood {
+      height: 15px;
+      background: linear-gradient(180deg, #fff58c, #ffd619 72%, #c98f00);
+      border-bottom: 2px solid rgba(145, 92, 0, .45);
+      box-shadow: inset 0 2px 3px rgba(255,255,255,.7);
+    }
+
+    /* === Top Headbox: Coin Acceptor + Faceplate + LED Score/Multiplier + Yellow Hopper === */
+    .headbox {
+      padding: 8px 10px 10px;
+      background: linear-gradient(180deg, #ffd824, #f7b800);
+      border-bottom: 4px solid #be8100;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+    }
+
+    .headbox-inner {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) 74px;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    /* Metallic Coin / Marble Slot on upper-left */
+    .coin-mech {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 6px 6px;
+      border: 2px solid #8a95a3;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #f3f6fa, #b8c2cf 45%, #7c8796 100%);
+      box-shadow:
+        inset 0 1px 2px #fff,
+        0 3px 6px rgba(0,0,0,.35);
+      cursor: pointer;
+      color: #242b36;
+      transition: transform .08s;
+    }
+    .coin-mech:hover { filter: brightness(1.05); }
+    .coin-mech:active { transform: translateY(1px); }
+    .coin-rivets {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+    }
+    .coin-rivets span {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #5b6472);
+    }
+    .coin-slot-bezel {
+      width: 30px; height: 40px;
+      display: grid; place-items: center;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #626c7a, #dbe3ec 52%, #596370);
+      border: 1px solid #404854;
+      box-shadow: inset 0 2px 3px rgba(0,0,0,.45);
+    }
+    .coin-slot-slit {
+      width: 6px; height: 26px;
+      border-radius: 3px;
+      background: #14181f;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.35);
+    }
+    .coin-reject {
+      width: 18px; height: 12px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #ff707e, #d31d31);
+      border: 1px solid #7d111d;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.6);
+    }
+    .coin-label {
+      font-size: .62rem;
+      font-weight: 900;
+      letter-spacing: .04em;
+      color: #1f2630;
+      text-shadow: 0 1px 0 rgba(255,255,255,.7);
+    }
+
+    /* Center Backglass Faceplate */
+    .faceplate {
+      position: relative;
+      padding: 7px 10px 8px;
+      border-radius: 10px;
+      border: 2px solid #f7a6ce;
+      background:
+        radial-gradient(circle at 14% 24%, rgba(255,255,255,.85) 0 4px, rgba(255,190,225,.35) 5px 11px, transparent 12px),
+        radial-gradient(circle at 86% 26%, rgba(255,255,255,.8) 0 5px, rgba(130,235,255,.35) 6px 13px, transparent 14px),
+        radial-gradient(circle at 24% 84%, rgba(255,244,140,.65) 0 4px, transparent 10px),
+        radial-gradient(circle at 79% 78%, rgba(255,255,255,.65) 0 3px, transparent 9px),
+        linear-gradient(160deg, #ffa4d0 0%, #ffd5ea 42%, #ff97c9 100%);
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,.75),
+        0 3px 8px rgba(96, 48, 0, .35);
+      display: grid;
+      gap: 6px;
+    }
+
+    .marquee-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .marquee-title {
+      font-weight: 1000;
+      font-size: clamp(1rem, 2.3vw, 1.45rem);
+      letter-spacing: .07em;
+      color: #fff66e;
+      -webkit-text-stroke: 1px #7e1053;
+      text-shadow: 0 2px 0 #7e1053, 0 4px 8px rgba(0,0,0,.28);
+      line-height: 1.05;
+    }
+    .marquee-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: .68rem;
+      font-weight: 950;
+      color: #fff;
+      background: linear-gradient(180deg, #ff3e64, #b7103a);
+      border: 1.5px solid #fff39e;
+      box-shadow: 0 2px 0 #66061d;
+      white-space: nowrap;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    /* Dark recessed 7-segment LED counter */
+    .led-counter-box {
+      position: relative;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #170309, #240610);
+      border: 2px solid #59263c;
+      box-shadow: inset 0 4px 10px #060003, 0 1px 0 rgba(255,255,255,.55);
+    }
+    .digital-label {
+      color: #ffb8cc;
+      font-size: .62rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      margin-bottom: 1px;
+    }
+    .digital-wrap {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: clamp(1.45rem, 3.6vw, 2.15rem);
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .digital-ghost {
+      color: rgba(255, 42, 58, .13);
+      grid-area: 1 / 1;
+      pointer-events: none;
+    }
+    .digital {
+      grid-area: 1 / 1;
+      color: #ff3947;
+      text-shadow: 0 0 8px #ff2332, 0 0 18px rgba(255, 35, 50, .72);
+    }
+
+    /* Multiplier Lamps + 5-Stage Jewel Lamps */
+    .lamps-stack {
+      display: grid;
+      gap: 5px;
+      padding: 5px 7px;
+      border-radius: 8px;
+      background: rgba(34, 8, 32, .88);
+      border: 2px solid #6b2a56;
+      box-shadow: inset 0 3px 10px rgba(0,0,0,.65);
+    }
+
+    .multiplier-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .multi-light {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px 2px 3px;
+      border-radius: 6px;
+      color: #f3c4e2;
+      font-size: clamp(.68rem, 1.45vw, .82rem);
+      font-weight: 1000;
+      background: rgba(24, 5, 22, .65);
+      border: 1px solid #602a58;
+      transition: .08s ease;
+    }
+    .multi-light::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #6d2637, #360d18 75%);
+      border: 1.5px solid #8c5c75;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,.22);
+      transition: .08s ease;
+    }
+    .multi-light.active {
+      color: #fff69e;
+      border-color: #ffd84d;
+      background: rgba(95, 16, 30, .92);
+      box-shadow: 0 0 10px rgba(255, 76, 48, .55);
+      transform: scale(1.04);
+      z-index: 1;
+    }
+    .multi-light.active::before {
+      border-color: #fff8c4;
+      background: radial-gradient(circle at 42% 38%, #ffffff 0%, #fff078 32%, #ff3624 72%, #b80412 100%);
+      box-shadow: 0 0 10px #ff4736, 0 0 22px rgba(255, 68, 42, .95);
+    }
+
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .stage-title {
+      font-size: .64rem;
+      font-weight: 900;
+      color: #f4cae8;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    .stage-row {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .stage-dot {
+      width: 18px; height: 18px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      color: #7c5e78;
+      font-size: .62rem;
+      font-weight: 950;
+      background: radial-gradient(circle at 35% 30%, #4b2b46, #241222);
+      border: 2px solid #79687c;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,.2);
+    }
+    .stage-dot.on {
+      color: #0e3819;
+      border-color: #e2ffe9;
+      background: radial-gradient(circle at 35% 30%, #eaffef, #4df58b 50%, #10a645 100%);
+      box-shadow: 0 0 10px #4df58b, 0 0 18px rgba(77, 245, 139, .75);
+    }
+
+    /* Yellow Molded Marble Drop Hopper on upper-right (matching photo) */
+    .marble-hopper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 6px 7px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #ffe74f, #f5b400 72%, #c98600);
+      border: 2px solid #b57700;
+      box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.8),
+        0 4px 8px rgba(72, 42, 0, .35);
+      cursor: pointer;
+      color: #4d2a00;
+      transition: transform .08s;
+    }
+    .marble-hopper:hover { filter: brightness(1.04); }
+    .marble-hopper:active { transform: translateY(1px); }
+    .hopper-cup {
+      position: relative;
+      width: 46px; height: 46px;
+      border-radius: 10px 10px 18px 18px;
+      background: linear-gradient(180deg, #fff176 0%, #ffc815 48%, #d68e00 100%);
+      border: 2px solid #fffaaa;
+      box-shadow:
+        inset 0 -6px 10px rgba(135, 76, 0, .45),
+        0 4px 6px rgba(0,0,0,.28);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .hopper-hole {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #553500, #1c0f00 75%);
+      border: 2px solid #ffdc52;
+      box-shadow: inset 0 4px 6px #000;
+    }
+    .hopper-ball {
+      position: absolute;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #fff, #cdd8e5 55%, #4d5a68 100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hopper-ball.dropping {
+      animation: drop-in .36s cubic-bezier(.4, 0, .9, .6);
+    }
+    @keyframes drop-in {
+      0% { transform: translateY(-20px) scale(1.1); opacity: 1; }
+      75% { transform: translateY(2px) scale(.86); opacity: 1; }
+      100% { transform: translateY(6px) scale(.3); opacity: 0; }
+    }
+    .hopper-label {
+      font-size: .62rem;
+      font-weight: 900;
+      color: #4b2700;
+      text-shadow: 0 1px 0 rgba(255,255,255,.55);
+    }
+
+    /* === Playfield Under Acrylic Glass === */
+    .board-frame {
+      padding: 6px 8px 6px;
+      background: linear-gradient(180deg, #e0a300, #ffd424 12%, #f4b200 100%);
+    }
+    .board-wrap {
+      position: relative;
+      border-radius: 14px;
+      background: #4ab9f5;
+      border: 3px solid #966300;
+      box-shadow:
+        inset 0 4px 14px rgba(0,0,0,.35),
+        0 2px 0 rgba(255,255,255,.55);
+      aspect-ratio: 600 / 720;
+      overflow: hidden;
+    }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+    /* Slim LED Status Ticker neatly tucked under the glass window */
+    .status-line {
+      min-height: 26px;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 6px; padding: 3px 10px;
+      text-align: center; font-weight: 900; font-size: .82rem;
+      color: #ffe996;
+      border-radius: 7px;
+      background: linear-gradient(180deg, #240819, #13030d);
+      border: 1.5px solid #8a5600;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.5);
+    }
+
+    /* === Clean Bright Yellow Lower Deck (Round Arcade Buttons + Center Keyhole) === */
+    .control-deck {
+      position: relative;
+      padding: 12px 16px 12px;
+      background: linear-gradient(180deg, #ffe23b 0%, var(--cab-yellow) 45%, #f0b100 100%);
+      color: #421a00;
+      border-top: 2px solid #fff394;
+      box-shadow: inset 0 -3px 6px rgba(145, 88, 0, .2);
+    }
+
+    .apron-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Classic Round Taiwanese Arcade Push Buttons (White Dome + Red/Blue Translucent Collar) */
+    .arcade-buttons {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding-left: 8px;
+    }
+    .btn-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-caption {
+      font-size: .68rem;
+      font-weight: 950;
+      color: #5e3100;
+      text-shadow: 0 1px 0 rgba(255,255,255,.65);
+      letter-spacing: .03em;
+      white-space: nowrap;
+    }
+    .machine-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      border: 0;
+      transition: transform .07s, box-shadow .07s, opacity .2s, filter .2s;
+    }
+    /* White convex center button cap */
+    .machine-btn::after {
+      content: "";
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 30%, #ffffff 0%, #eef2f6 58%, #bdc6d1 100%);
+      box-shadow:
+        0 3px 0 rgba(0,0,0,.28),
+        inset 0 2px 3px #fff;
+      transition: transform .07s, box-shadow .07s;
+    }
+    #actionBtn {
+      background: radial-gradient(circle at 50% 35%, #ff6378, #df142e 68%, #8f0618 100%);
+      border: 2px solid #ff9aa8;
+      box-shadow:
+        0 4px 0 #700412,
+        0 7px 12px rgba(95, 5, 20, .38);
+    }
+    #actionBtn.stopping {
+      box-shadow:
+        0 4px 0 #700412,
+        0 0 16px rgba(255, 78, 98, .9),
+        0 7px 12px rgba(95, 5, 20, .42);
+      animation: stop-pulse .55s ease-in-out infinite;
+    }
+    @keyframes stop-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    .machine-btn:active:not(:disabled)::after {
+      transform: translateY(2px) scale(.96);
+      box-shadow: 0 1px 0 rgba(0,0,0,.28), inset 0 1px 2px #fff;
+    }
+    .machine-btn:disabled {
+      cursor: not-allowed;
+      opacity: .42;
+      filter: saturate(.35);
+    }
+
+    /* Center Chrome Cylinder Keyhole Lock (like real cabinets!) */
+    .center-lock-wrap {
+      display: grid;
+      place-items: center;
+    }
+    .keyhole {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #d2dbe4 45%, #84909e 78%, #4b5460 100%);
+      border: 2px solid #535d69;
+      box-shadow:
+        0 3px 6px rgba(0,0,0,.32),
+        inset 0 1px 2px #fff;
+      display: grid;
+      place-items: center;
+    }
+    .keyhole-inner {
+      width: 17px; height: 17px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #8e99a6, #f0f4f8);
+      border: 1px solid #48525e;
+      display: grid;
+      place-items: center;
+    }
+    .keyhole-inner::after {
+      content: "";
+      width: 4px; height: 10px;
+      border-radius: 1.5px;
+      background: #171b22;
+      box-shadow: 0 -1.5px 0 1px #171b22;
+    }
+
+    /* Right Side subtle plunger meter & micro cue */
+    .plunger-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      padding-right: 4px;
+    }
+    .plunger-caption {
+      font-size: .66rem;
+      font-weight: 950;
+      color: #6b3900;
+      text-shadow: 0 1px 0 rgba(255,255,255,.6);
+      text-align: right;
+      line-height: 1.15;
+    }
+    .charge-track {
+      width: 82px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(54, 22, 0, .26);
+      border: 1px solid rgba(135, 78, 0, .55);
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,.38);
+    }
+    .charge-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #3ce882, #ffe138 58%, #ff3342 100%);
+      box-shadow: 0 0 8px rgba(255, 225, 56, .8);
+    }
+
+    /* Horizontal Rainbow Front Lip + Vertical Front Apron Face with Hinges & Payout Slot */
+    .front-rainbow-lip {
+      height: 7px;
+      background: linear-gradient(
+        90deg,
+        #ff2643 0%, #ff8c00 16%, #ffea00 32%, #2bd858 48%, #16d3ec 64%, #3267ff 80%, #ad34ff 94%, #ff2643 100%
+      );
+      border-top: 1px solid rgba(255,255,255,.5);
+      border-bottom: 1px solid rgba(90, 42, 0, .4);
+    }
+
+    .front-apron-face {
+      position: relative;
+      height: 28px;
+      background: linear-gradient(180deg, #ffbe1a 0%, #e59a00 72%, #b87300 100%);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 16px;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,.18);
+    }
+    .hinge-group {
+      display: flex;
+      align-items: center;
+    }
+    .hinge-group.left { justify-content: flex-start; padding-left: 10%; }
+    .hinge-group.right { justify-content: flex-end; padding-right: 26%; }
+    .cabinet-hinge {
+      width: 48px;
+      height: 8px;
+      border-radius: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        #c8a96e 0px,
+        #fff0c2 6px,
+        #8a6a32 11px,
+        #4a3514 12px
+      );
+      border: 1px solid #6b4d1e;
+      box-shadow: 0 2px 3px rgba(0,0,0,.35);
+      margin-top: -12px;
+    }
+    .payout-slot {
+      width: min(124px, 28vw);
+      height: 9px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1d0900, #4a1e04);
+      border: 1.5px solid #ffd459;
+      box-shadow: inset 0 3px 5px #000;
+    }
+
+    /* === Bottom Protruding Hardware: Pink Bowl with Side Ears + 3D Chrome Mushroom Plunger === */
+    .bottom-hardware {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 86px;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: 1fr 94px;
+      align-items: start;
+      padding: 0 14px;
+    }
+
+    /* Iconic Pink Plastic Marble Catch Bowl with Screw-Mounted Side Ears */
+    .pink-tray-wrap {
+      display: flex;
+      justify-content: center;
+      padding-left: 34px;
+      margin-top: -4px;
+    }
+    .pink-tray-box {
+      position: relative;
+      width: min(312px, 92%);
+      height: 62px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .tray-ear {
+      position: relative;
+      width: 18px;
+      height: 20px;
+      margin-top: 2px;
+      background: linear-gradient(180deg, #ff7aa0, #df3f6d);
+      border: 2px solid #ffa8c3;
+      box-shadow: 0 3px 6px rgba(0,0,0,.35);
+      display: grid;
+      place-items: center;
+    }
+    .tray-ear.left { border-radius: 8px 0 0 10px; border-right: 0; }
+    .tray-ear.right { border-radius: 0 8px 10px 0; border-left: 0; }
+    .tray-ear::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #6d7885);
+      border: 1px solid #404852;
+    }
+    .pink-tray {
+      position: relative;
+      flex: 1;
+      height: 60px;
+      border-radius: 6px 6px 46px 46px;
+      background: linear-gradient(180deg, #ff8bb0 0%, var(--pink-tray) 28%, var(--pink-tray-deep) 100%);
+      border: 3px solid #ffa7c4;
+      border-top: 2px solid #d13867;
+      box-shadow:
+        0 12px 24px rgba(0,0,0,.48),
+        inset 0 10px 16px rgba(108, 12, 46, .45),
+        inset 0 -4px 7px rgba(255, 214, 228, .48);
+      overflow: hidden;
+    }
+    .pink-tray::before {
+      content: "";
+      position: absolute;
+      inset: 5px 14px 10px;
+      border-radius: 4px 4px 36px 36px;
+      background: radial-gradient(ellipse at 50% 25%, rgba(255,190,212,.22), rgba(112, 16, 48, .38));
+      pointer-events: none;
+    }
+    .tray-marbles {
+      position: absolute;
+      inset: 8px 20px 10px;
+      pointer-events: none;
+    }
+    .tray-marble {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #dce7f5 45%, #7e92a8 82%, #3a4654 100%);
+      box-shadow: 0 2px 4px rgba(60, 5, 26, .6);
+      animation: tray-pop .28s cubic-bezier(.2, 1.4, .5, 1);
+    }
+    @keyframes tray-pop {
+      0% { transform: translateY(-22px) scale(.6); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    /* Real 3D SVG Chrome Mushroom Spring Plunger (under right launch rail) */
+    .plunger-assembly {
+      pointer-events: auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: -14px;
+    }
+    .plunger-btn {
+      position: relative;
+      padding: 0 12px 6px;
+      border: 0;
+      background: transparent;
+      cursor: grab;
+      touch-action: none;
+      outline: none;
+      transition: opacity .15s;
+    }
+    .plunger-btn:active:not(:disabled),
+    .plunger-btn.holding {
+      cursor: grabbing;
+    }
+    .plunger-btn:disabled {
+      cursor: not-allowed;
+      opacity: .56;
+      filter: saturate(.35);
+    }
+    .plunger-svg {
+      display: block;
+      width: 64px;
+      height: 112px;
+      overflow: visible;
+    }
+    .plunger-ready-halo {
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .plunger-btn.ready:not(:disabled) .plunger-ready-halo {
+      animation: plunger-halo 1.3s ease-in-out infinite;
+    }
+    @keyframes plunger-halo {
+      0%, 100% { opacity: .28; }
+      50% { opacity: .82; }
+    }
+
+    /* === Side Info & Bet Panel === */
+    .side-panel { display: grid; gap: 12px; position: sticky; top: 16px; }
+    .card {
+      border: 1px solid rgba(255, 224, 128, .18);
+      border-radius: 18px;
+      background: var(--panel);
+      box-shadow: 0 12px 30px rgba(0,0,0,.32);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+    }
+    .card-body { padding: 15px; }
+    .wallet-card { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric { padding: 12px; border-radius: 14px; background: rgba(255,255,255,.07); }
+    .metric-label { color: var(--muted); font-size: .78rem; font-weight: 800; }
+    .metric-value { margin-top: 2px; font-size: 1.55rem; font-weight: 1000; color: #fff; font-variant-numeric: tabular-nums; }
+    .metric-value.gold { color: var(--gold); }
+    h2 { margin: 0 0 11px; font-size: 1.02rem; color: #ffe99e; }
+    .bet-add { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .bet-btn {
+      min-height: 43px;
+      border: 1px solid rgba(255,220,120,.24);
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05));
+      font-weight: 950;
+      cursor: pointer;
+    }
+    .bet-btn:hover:not(:disabled) {
+      background: rgba(255, 216, 56, .24);
+      border-color: var(--gold);
+      color: #fff8cf;
+    }
+    .bet-btn:disabled { opacity: .32; cursor: not-allowed; }
+    .rule-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .rule-chip {
+      padding: 8px 3px; text-align: center; border-radius: 11px;
+      color: #fff;
+      background: linear-gradient(155deg, rgba(255, 76, 136, .34), rgba(76, 26, 118, .72));
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .rule-chip strong { display: block; font-size: 1.02rem; color: #ffe878; }
+    .rule-chip small { color: #efe3ff; font-size: .71rem; }
+    .steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 9px; align-items: center; color: #f0e6ff; font-size: .88rem; }
+    .steps li::before {
+      counter-increment: step; content: counter(step); width: 26px; height: 26px;
+      display: grid; place-items: center; border-radius: 8px; color: #3d1800; background: var(--gold); font-weight: 1000;
+    }
+    .history { display: grid; gap: 7px; }
+    .history-row {
+      display: grid; grid-template-columns: 1fr auto auto; gap: 9px; align-items: center;
+      padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.065); font-size: .82rem;
+    }
+    .history-row.win { border-left: 4px solid var(--green); }
+    .history-row.lose { border-left: 4px solid #ff5064; }
+    .empty { color: #b59fca; font-size: .85rem; text-align: center; padding: 8px; }
+
+    .toast {
+      position: fixed; left: 50%; top: 15%; z-index: 20;
+      transform: translate(-50%, -20px) scale(.9); opacity: 0; pointer-events: none;
+      padding: 14px 22px; border-radius: 18px; color: #361200; background: var(--gold);
+      border: 3px solid #fff6bd;
+      font-size: clamp(1.08rem, 3vw, 1.65rem); font-weight: 1000;
+      box-shadow: 0 14px 40px rgba(0,0,0,.48); transition: .2s ease;
+    }
+    .toast.show { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    .toast.bad { color: white; background: #e82f4e; border-color: #ffb8c6; }
+
+    @media (max-width: 920px) {
+      main { grid-template-columns: 1fr; }
+      .side-panel { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .side-panel .card:first-child, .side-panel .card:last-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 580px) {
+      .app { padding: 10px 8px 34px; }
+      header { padding: 0 4px; }
+      .subtitle { display: none; }
+      .brand-mark { width: 40px; height: 40px; }
+      .headbox { padding: 6px; }
+      .headbox-inner { grid-template-columns: 46px minmax(0, 1fr) 46px; gap: 5px; }
+      .coin-mech, .marble-hopper { padding: 5px 4px; }
+      .coin-slot-bezel { width: 22px; height: 28px; }
+      .hopper-cup { width: 34px; height: 34px; }
+      .marquee-top-row { justify-content: center; }
+      .marquee-title { font-size: .92rem; }
+      .marquee-badge { display: none; }
+      .score-grid { grid-template-columns: 1fr; gap: 5px; }
+      .led-counter-box {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 3px 10px;
+      }
+      .digital-label { margin-bottom: 0; }
+      .digital-wrap { font-size: 1.35rem; }
+      .multi-light { padding: 3px 2px; font-size: .68rem; }
+      .multi-light::before { width: 11px; height: 11px; }
+      .stage-dot { width: 15px; height: 15px; font-size: .56rem; }
+      .control-deck { padding: 10px 10px 10px; }
+      .arcade-buttons { gap: 12px; padding-left: 2px; }
+      .machine-btn { width: 38px; height: 38px; }
+      .machine-btn::after { width: 24px; height: 24px; }
+      .btn-caption { font-size: .62rem; }
+      .keyhole { width: 28px; height: 28px; }
+      .keyhole-inner { width: 14px; height: 14px; }
+      .charge-track { width: 58px; }
+      .cabinet-hinge { width: 36px; }
+      .bottom-hardware { grid-template-columns: 1fr 78px; padding: 0 8px; }
+      .pink-tray-wrap { padding-left: 0; }
+      .plunger-svg { width: 56px; height: 98px; }
+      .side-panel { grid-template-columns: 1fr; }
+      .side-panel .card { grid-column: auto !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <h1>跑燈倍數型夜市彈珠台</h1>
+          <p class="subtitle">台灣夜市經典・12洞跑燈倍數・過五關</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="切換音效">🔊</button>
+        <button class="icon-btn" id="resetBtn" type="button">重玩</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="machine-shell" aria-label="跑燈倍數型夜市彈珠台遊戲機">
+        <div class="cabinet-body">
+          <div class="rainbow-rail" aria-hidden="true"></div>
+
+          <div class="cabinet-core">
+            <div class="cabinet-hood" aria-hidden="true"></div>
+
+            <!-- 上方黃色機頭箱：投珠器 + B.B. NIGHT跑燈面板 + 黃色投珠斗 -->
+            <div class="headbox">
+              <div class="headbox-inner">
+                <button class="coin-mech" id="coinSlotBtn" type="button" title="投入1顆彈珠">
+                  <div class="coin-rivets" aria-hidden="true"><span></span><span></span></div>
+                  <div class="coin-slot-bezel" aria-hidden="true"><div class="coin-slot-slit"></div></div>
+                  <div class="coin-reject" aria-hidden="true"></div>
+                  <span class="coin-label">投珠口</span>
+                </button>
+
+                <div class="faceplate">
+                  <div class="marquee-top-row">
+                    <div class="marquee-title">B.B. NIGHT 夜市彈珠王</div>
+                    <span class="marquee-badge">跑燈倍數台</span>
+                  </div>
+                  <div class="score-grid">
+                    <div class="led-counter-box">
+                      <span class="digital-label">投珠數</span>
+                      <div class="digital-wrap">
+                        <span class="digital-ghost" aria-hidden="true">88</span>
+                        <span class="digital" id="wagerDisplay">00</span>
+                      </div>
+                    </div>
+
+                    <div class="lamps-stack">
+                      <div class="multiplier-row" id="multiplierRow" aria-label="倍率跑燈">
+                        <span class="multi-light" data-multi="2">2×</span>
+                        <span class="multi-light" data-multi="4">4×</span>
+                        <span class="multi-light" data-multi="6">6×</span>
+                        <span class="multi-light" data-multi="8">8×</span>
+                        <span class="multi-light" data-multi="10">10×</span>
+                      </div>
+                      <div class="stage-bar">
+                        <span class="stage-title">過五關燈</span>
+                        <div class="stage-row" id="stageRow" aria-label="過五關進度">
+                          <span class="stage-dot">1</span>
+                          <span class="stage-dot">2</span>
+                          <span class="stage-dot">3</span>
+                          <span class="stage-dot">4</span>
+                          <span class="stage-dot">5</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="marble-hopper" id="hopperBtn" type="button" title="從進珠杯投入1顆彈珠">
+                  <div class="hopper-cup" aria-hidden="true">
+                    <div class="hopper-hole"></div>
+                    <div class="hopper-ball" id="hopperBall"></div>
+                  </div>
+                  <span class="hopper-label">進珠杯</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 壓克力玻璃罩下的十二洞球盤 -->
+            <div class="board-frame">
+              <div class="board-wrap">
+                <canvas id="gameCanvas" width="600" height="720" aria-label="十二洞夜市彈珠球盤"></canvas>
+              </div>
+              <div class="status-line" id="statusLine" role="status">先投入1顆，讓倍率燈開始跑</div>
+            </div>
+
+            <!-- 下方亮黃色清潔前蓋板：左下單一圓形街機按鈕 + 中央金屬鎖頭 -->
+            <div class="control-deck">
+              <div class="apron-row">
+                <div class="arcade-buttons">
+                  <div class="btn-unit">
+                    <button class="machine-btn" id="actionBtn" type="button" aria-label="投入1顆跑燈或按下停燈"></button>
+                    <span class="btn-caption" id="actionCaption">開始・停燈</span>
+                  </div>
+                </div>
+
+                <div class="center-lock-wrap" aria-hidden="true">
+                  <div class="keyhole"><div class="keyhole-inner"></div></div>
+                </div>
+
+                <div class="plunger-zone">
+                  <div class="plunger-caption">拉桿力道</div>
+                  <div class="charge-track"><div class="charge-fill" id="chargeFill"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 水平彩虹邊條 + 金屬鉸鏈前垂面板 + 出珠槽 -->
+            <div class="front-rainbow-lip" aria-hidden="true"></div>
+            <div class="front-apron-face" aria-hidden="true">
+              <div class="hinge-group left"><div class="cabinet-hinge"></div></div>
+              <div class="payout-slot"></div>
+              <div class="hinge-group right"><div class="cabinet-hinge"></div></div>
+            </div>
+          </div>
+
+          <div class="rainbow-rail" aria-hidden="true"></div>
+        </div>
+
+        <!-- 機台底部突出硬體：粉紅色塑膠接珠盆（含側耳螺絲） + 3D 金屬彈簧菇狀拉桿 -->
+        <div class="bottom-hardware">
+          <div class="pink-tray-wrap">
+            <div class="pink-tray-box" aria-label="接珠盆">
+              <div class="tray-ear left" aria-hidden="true"></div>
+              <div class="pink-tray">
+                <div class="tray-marbles" id="trayMarbles"></div>
+              </div>
+              <div class="tray-ear right" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="plunger-assembly">
+            <button class="plunger-btn" id="plungerBtn" type="button" disabled aria-label="彈簧發射拉桿：往下拉或壓住蓄力，放開發射">
+              <svg class="plunger-svg" viewBox="0 0 64 118" aria-hidden="true">
+                <defs>
+                  <linearGradient id="chrCyl" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#697482" />
+                    <stop offset="32%" stop-color="#ffffff" />
+                    <stop offset="68%" stop-color="#c3cedb" />
+                    <stop offset="100%" stop-color="#4e5864" />
+                  </linearGradient>
+                  <radialGradient id="chrKnob" cx="38%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="38%" stop-color="#e3ebf4" />
+                    <stop offset="76%" stop-color="#8b98a8" />
+                    <stop offset="100%" stop-color="#434d59" />
+                  </radialGradient>
+                </defs>
+                <!-- Chrome mounting flange plate & rivets -->
+                <rect x="13" y="2" width="38" height="10" rx="4" fill="url(#chrCyl)" stroke="#3b444f" stroke-width="1.2" />
+                <circle cx="19" cy="7" r="2" fill="#46505c" />
+                <circle cx="45" cy="7" r="2" fill="#46505c" />
+                <!-- Inner steel rod (stretches cleanly with knob travel) -->
+                <rect id="plungerRod" x="28.5" y="10" width="7" height="44" fill="url(#chrCyl)" />
+                <!-- Dynamic diagonal coil spring path -->
+                <path id="plungerSpringBack" d="M22 14 L42 18 L22 22 L42 26 L22 30 L42 34 L22 38 L42 42" fill="none" stroke="#2d3540" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path id="plungerSpringPath" d="M22 14 L42 18 L22 22 L42 26 L22 30 L42 34 L22 38 L42 42" fill="none" stroke="#eef4fb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Movable rubber damper, tapered sleeve & 3D mushroom pull knob -->
+                <g id="plungerKnobGroup">
+                  <ellipse class="plunger-ready-halo" cx="32" cy="71" rx="26" ry="17" fill="rgba(255, 224, 96, .6)" />
+                  <rect x="24" y="42" width="16" height="4" rx="1.5" fill="#1d2229" />
+                  <path d="M25 46 L39 46 L41 58 L23 58 Z" fill="url(#chrCyl)" stroke="#4c5663" stroke-width="1" />
+                  <ellipse cx="32" cy="71" rx="20" ry="11" fill="#444e5a" />
+                  <path d="M12 68 C12 57, 52 57, 52 68 C52 78, 43 83, 32 83 C21 83, 12 78, 12 68 Z" fill="url(#chrKnob)" stroke="#f6f9fd" stroke-width="1.3" />
+                  <path d="M18 65 Q32 60 46 65" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="2" stroke-linecap="round" />
+                </g>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="card">
+          <div class="card-body wallet-card">
+            <div class="metric">
+              <div class="metric-label">持有彈珠</div>
+              <div class="metric-value gold" id="walletDisplay">300</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">目前關卡</div>
+              <div class="metric-value" id="stageDisplay">0 / 5</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-body">
+            <h2>倍率確定後追加</h2>
+            <div class="bet-add">
+              <button class="bet-btn" data-add="1" disabled>+1</button>
+              <button class="bet-btn" data-add="5" disabled>+5</button>
+              <button class="bet-btn" data-add="10" disabled>+10</button>
+              <button class="bet-btn" data-add="max" disabled>MAX 99</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-body">
+            <h2>本台亮洞規則</h2>
+            <div class="rule-grid">
+              <div class="rule-chip"><strong>2×</strong><small>4個洞</small></div>
+              <div class="rule-chip"><strong>4×</strong><small>3個洞</small></div>
+              <div class="rule-chip"><strong>6×</strong><small>2個洞</small></div>
+              <div class="rule-chip"><strong>8×</strong><small>2個洞</small></div>
+              <div class="rule-chip"><strong>10×</strong><small>1個洞</small></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-body">
+            <h2>怎麼玩</h2>
+            <ol class="steps">
+              <li>按左下角紅色圓鈕（或點投珠口／進珠杯）投入1顆啟動跑燈</li>
+              <li>再按一次同顆圓鈕「停燈」，決定倍率與紅燈亮洞</li>
+              <li>倍率確定後可追加投珠（最多99顆）</li>
+              <li>往下拉或壓住右側彈簧拉桿，放開發射</li>
+              <li>落進亮紅燈的球道即獲投珠×倍率，連過五關再送3顆</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-body">
+            <h2>最近結果</h2>
+            <div class="history" id="history"><div class="empty">還沒有紀錄</div></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const W = 600;
+      const H = 720;
+      const LANES = 12;
+      const MULTIPLIERS = [2, 4, 6, 8, 10];
+      const LIT_COUNTS = Object.freeze({ 2: 4, 4: 3, 6: 2, 8: 2, 10: 1 });
+      const WEIGHTS = [34, 27, 20, 12, 7];
+
+      // Playfield geometry
+      const PLAY_LEFT = 28;
+      const RAIL_RIGHT = 572;
+      const RAIL_WALL_X = 536;
+      const LANES_LEFT = 28;
+      const LANES_RIGHT = 532;
+      const LANE_W = (LANES_RIGHT - LANES_LEFT) / LANES;
+      const CX = 300;
+      const CY = 155;
+      const RX = 272;
+      const RY = 125;
+      const CHUTE_TOP = 542;
+      const CHUTE_BOTTOM = 674;
+      const LAUNCH_X = 555.5;
+      const LAUNCH_Y = 626;
+
+      const canvas = document.querySelector("#gameCanvas");
+      const ctx = canvas.getContext("2d");
+      const bgCanvas = document.createElement("canvas");
+      const bgCtx = bgCanvas.getContext("2d");
+
+      const walletDisplay = document.querySelector("#walletDisplay");
+      const wagerDisplay = document.querySelector("#wagerDisplay");
+      const stageDisplay = document.querySelector("#stageDisplay");
+      const statusLine = document.querySelector("#statusLine");
+      const actionBtn = document.querySelector("#actionBtn");
+      const actionCaption = document.querySelector("#actionCaption");
+      const coinSlotBtn = document.querySelector("#coinSlotBtn");
+      const hopperBtn = document.querySelector("#hopperBtn");
+      const hopperBall = document.querySelector("#hopperBall");
+      const plungerBtn = document.querySelector("#plungerBtn");
+      const plungerSpringBack = document.querySelector("#plungerSpringBack");
+      const plungerSpringPath = document.querySelector("#plungerSpringPath");
+      const plungerRod = document.querySelector("#plungerRod");
+      const plungerKnobGroup = document.querySelector("#plungerKnobGroup");
+      const chargeFill = document.querySelector("#chargeFill");
+      const trayMarblesEl = document.querySelector("#trayMarbles");
+      const soundBtn = document.querySelector("#soundBtn");
+      const resetBtn = document.querySelector("#resetBtn");
+      const toast = document.querySelector("#toast");
+      const historyEl = document.querySelector("#history");
+      const multiLights = [...document.querySelectorAll(".multi-light")];
+      const stageDots = [...document.querySelectorAll(".stage-dot")];
+      const betButtons = [...document.querySelectorAll(".bet-btn")];
+
+      let wallet = 300;
+      let wager = 0;
+      let multiplier = 2;
+      let litLanes = [];
+      let stage = 0;
+      let completed = false;
+      let state = "idle"; // idle | rolling | locked | launching | settling
+      let rollingTimer = null;
+      let settleTimer = null;
+      let chargeStart = 0;
+      let charge = 0;
+      let dragStartY = 0;
+      let dragMode = false;
+      let activePointerId = null;
+      let chargeRaf = 0;
+      let animationRaf = 0;
+      let ball = null;
+      let gateAngle = 0;
+      let stallFrames = 0;
+      let bestDropY = 0;
+      let noDropFrames = 0;
+      let lastTime = 0;
+      let muted = false;
+      let audioCtx = null;
+      let dpr = 1;
+      const history = [];
+      const trayMarbles = [];
+
+      // Pin layout inspired by Taiwanese night-market machines & video reference:
+      // 10 curved arch orange-red capped pins + 5 upper deflectors + 60 slender steel nails (~40px spacing) + 11 chute tips
+      const pegs = [];
+      for (let k = 0; k < 10; k++) {
+        const t = 0.22 + (k / 9) * 0.66;
+        const ang = Math.PI * t;
+        pegs.push({
+          x: Math.round((CX + Math.cos(ang) * (RX - 44)) * 10) / 10,
+          y: Math.round((CY - Math.sin(ang) * (RY - 42)) * 10) / 10,
+          r: 4.6,
+          kind: "red",
+          hitFlash: 0
+        });
+      }
+      for (const [x, y] of [[120, 184], [202, 176], [288, 174], [372, 176], [452, 188]]) {
+        pegs.push({ x, y, r: 4.6, kind: "red", hitFlash: 0 });
+      }
+      for (const [rowIdx, y] of [244, 302, 360, 418, 476].entries()) {
+        const startX = rowIdx % 2 === 0 ? 48 : 68;
+        for (let x = startX; x <= 512; x += 40) {
+          pegs.push({ x, y, r: 3.2, kind: "steel", hitFlash: 0 });
+        }
+      }
+      for (let i = 1; i < LANES; i++) {
+        pegs.push({ x: LANES_LEFT + i * LANE_W, y: CHUTE_TOP - 6, r: 3.6, kind: "cap", hitFlash: 0 });
+      }
+
+      function weightedMultiplier() {
+        let r = Math.random() * WEIGHTS.reduce((a, b) => a + b, 0);
+        for (let i = 0; i < WEIGHTS.length; i++) {
+          r -= WEIGHTS[i];
+          if (r < 0) return MULTIPLIERS[i];
+        }
+        return 2;
+      }
+
+      function chooseLanes(count) {
+        const choices = Array.from({ length: LANES }, (_, i) => i);
+        for (let i = choices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [choices[i], choices[j]] = [choices[j], choices[i]];
+        }
+        return choices.slice(0, count).sort((a, b) => a - b);
+      }
+
+      function setLights() {
+        multiLights.forEach(el => el.classList.toggle("active", Number(el.dataset.multi) === multiplier));
+        stageDots.forEach((el, i) => el.classList.toggle("on", i < stage));
+      }
+
+      function setStatus(text) { statusLine.textContent = text; }
+
+      function setPlungerVisual(value) {
+        const clamped = Math.max(0, Math.min(1, value));
+        chargeFill.style.width = `${clamped * 100}%`;
+        // Stretch SVG spring coils cleanly 1:1 with 44px mushroom knob pull travel
+        const pullPx = clamped * 44;
+        const bottomY = 42 + pullPx;
+        const coils = 7;
+        let d = "M22 14";
+        for (let i = 1; i <= coils; i++) {
+          const py = 14 + (i / coils) * (bottomY - 14);
+          const px = i % 2 === 1 ? 42 : 22;
+          d += ` L${px} ${py.toFixed(1)}`;
+        }
+        plungerSpringBack.setAttribute("d", d);
+        plungerSpringPath.setAttribute("d", d);
+        plungerRod.setAttribute("height", (44 + pullPx).toFixed(1));
+        plungerKnobGroup.setAttribute("transform", `translate(0, ${pullPx.toFixed(1)})`);
+      }
+
+      function updateUI() {
+        walletDisplay.textContent = wallet.toLocaleString("zh-TW");
+        wagerDisplay.textContent = String(wager).padStart(2, "0");
+        stageDisplay.textContent = `${stage} / 5`;
+        setLights();
+        const canAdd = state === "locked" && wager < 99 && wallet > 0;
+        betButtons.forEach(btn => btn.disabled = !canAdd);
+        const canStart = state === "idle" && wallet >= 1;
+        const canStop = state === "rolling";
+        actionBtn.disabled = !(canStart || canStop);
+        actionBtn.classList.toggle("stopping", canStop);
+        actionCaption.textContent = canStop
+          ? "按下停燈"
+          : state === "locked"
+            ? "請拉桿發射"
+            : state === "launching" || state === "settling"
+              ? "發射中"
+              : "開始・停燈";
+        plungerBtn.disabled = state !== "locked";
+        plungerBtn.classList.toggle("ready", state === "locked" && !chargeStart);
+      }
+
+      function triggerHopperDrop() {
+        hopperBall.classList.remove("dropping");
+        void hopperBall.offsetWidth;
+        hopperBall.classList.add("dropping");
+      }
+
+      function addTrayMarbles(count) {
+        for (let i = 0; i < count; i++) {
+          if (trayMarbles.length >= 16) trayMarbles.shift();
+          const x = 8 + Math.random() * 82; // % across tray width
+          const y = 14 + Math.random() * 44;
+          trayMarbles.push({ x, y });
+        }
+        renderTrayMarbles();
+      }
+
+      function renderTrayMarbles() {
+        trayMarblesEl.innerHTML = trayMarbles
+          .map(m => `<span class="tray-marble" style="left:${m.x.toFixed(1)}%;top:${m.y.toFixed(1)}%"></span>`)
+          .join("");
+      }
+
+      function tone(freq = 440, duration = .08, type = "square", volume = .032) {
+        if (muted) return;
+        try {
+          audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(.0001, audioCtx.currentTime + duration);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (_) {}
+      }
+
+      function showToast(text, bad = false) {
+        toast.textContent = text;
+        toast.classList.toggle("bad", bad);
+        toast.classList.add("show");
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove("show"), 1600);
+      }
+
+      function rollTick() {
+        multiplier = weightedMultiplier();
+        litLanes = chooseLanes(LIT_COUNTS[multiplier]);
+        setLights();
+        draw();
+        tone(330 + multiplier * 24, .035, "square", .016);
+      }
+
+      function startRoll() {
+        if (state !== "idle" || wallet < 1) return;
+        if (completed) { stage = 0; completed = false; }
+        wallet -= 1;
+        wager = 1;
+        state = "rolling";
+        triggerHopperDrop();
+        setStatus("倍率和紅燈正在跑，按「停燈」決定本局");
+        rollTick();
+        rollingTimer = setInterval(rollTick, 105);
+        updateUI();
+      }
+
+      function stopRoll() {
+        if (state !== "rolling") return;
+        clearInterval(rollingTimer);
+        rollingTimer = null;
+        state = "locked";
+        tone(690, .16, "sine", .05);
+        setStatus(`${multiplier}倍・亮${LIT_COUNTS[multiplier]}洞！可追加投珠，再拉桿發射`);
+        updateUI();
+        draw();
+      }
+
+      function addBet(value) {
+        if (state !== "locked") return;
+        const capacity = 99 - wager;
+        const requested = value === "max" ? capacity : Number(value);
+        const amount = Math.min(requested, capacity, wallet);
+        if (amount <= 0) return;
+        wager += amount;
+        wallet -= amount;
+        triggerHopperDrop();
+        tone(570, .045, "square", .024);
+        setStatus(`${multiplier}倍・已投${wager}顆，拉下或壓住右側拉桿發射`);
+        updateUI();
+      }
+
+      function handleActionClick() {
+        if (state === "idle") startRoll();
+        else if (state === "rolling") stopRoll();
+      }
+
+      function handleDiegeticInsert() {
+        if (state === "idle") startRoll();
+        else if (state === "locked") addBet(1);
+      }
+
+      function beginCharge(ev) {
+        if (state !== "locked" || chargeStart) return;
+        ev.preventDefault();
+        activePointerId = ev.pointerId ?? null;
+        if (activePointerId !== null) plungerBtn.setPointerCapture?.(activePointerId);
+        chargeStart = performance.now();
+        dragStartY = ev.clientY ?? 0;
+        dragMode = false;
+        charge = 0.08;
+        plungerBtn.classList.add("holding");
+        setPlungerVisual(charge);
+        draw();
+
+        const loop = now => {
+          if (!chargeStart) return;
+          if (!dragMode) {
+            const elapsed = now - chargeStart;
+            // Wait 220ms before hold-auto-charging so immediate downward drags never stutter
+            if (elapsed > 220) {
+              const t = elapsed - 220;
+              let autoCharge = (1 - Math.cos(Math.min(t, 1100) / 1100 * Math.PI)) / 2;
+              if (t > 1100) autoCharge = .80 + Math.sin((t - 1100) / 150) * .16;
+              charge = Math.max(.08, Math.min(1, autoCharge));
+              setPlungerVisual(charge);
+            }
+          }
+          draw();
+          chargeRaf = requestAnimationFrame(loop);
+        };
+        chargeRaf = requestAnimationFrame(loop);
+      }
+
+      function moveCharge(ev) {
+        if (!chargeStart || state !== "locked" || activePointerId === null) return;
+        if (ev.pointerId !== activePointerId) return;
+        const dy = (ev.clientY ?? dragStartY) - dragStartY;
+        if (!dragMode && dy >= 3) dragMode = true;
+        if (dragMode) {
+          charge = Math.max(.08, Math.min(1, dy / 52));
+          setPlungerVisual(charge);
+        }
+      }
+
+      function releaseCharge(ev) {
+        if (!chargeStart || state !== "locked") return;
+        if (ev && activePointerId !== null && ev.pointerId !== undefined && ev.pointerId !== activePointerId) return;
+        ev?.preventDefault();
+        cancelAnimationFrame(chargeRaf);
+        plungerBtn.classList.remove("holding");
+        if (activePointerId !== null && plungerBtn.hasPointerCapture?.(activePointerId)) {
+          try { plungerBtn.releasePointerCapture(activePointerId); } catch (_) {}
+        }
+        const finalCharge = Math.max(.14, charge);
+        chargeStart = 0;
+        dragMode = false;
+        activePointerId = null;
+        charge = 0;
+        setPlungerVisual(0);
+        launch(finalCharge);
+      }
+
+      function launch(power) {
+        state = "launching";
+        gateAngle = 0;
+        stallFrames = 0;
+        bestDropY = 0;
+        noDropFrames = 0;
+        ball = {
+          x: LAUNCH_X,
+          y: LAUNCH_Y,
+          vx: (Math.random() - .5) * .45,
+          vy: -(35.2 + power * 6.0),
+          r: 9,
+          clearedGate: false,
+          trail: []
+        };
+        lastTime = performance.now();
+        setStatus("彈珠發射！看它最後掉進哪一洞");
+        tone(175, .11, "sawtooth", .055);
+        updateUI();
+        cancelAnimationFrame(animationRaf);
+        animationRaf = requestAnimationFrame(animate);
+      }
+
+      function animate(now) {
+        const dt = Math.min(2, Math.max(.45, (now - lastTime) / 16.67 || 1));
+        lastTime = now;
+
+        if (state === "launching") {
+          const SUB = 8;
+          for (let s = 0; s < SUB; s++) stepBall(dt / SUB);
+
+          // Frame-rate-independent anti-stall & anti-oscillation checks
+          if (ball && ball.clearedGate && state === "launching") {
+            if (ball.y > bestDropY + 4) {
+              bestDropY = ball.y;
+              noDropFrames = 0;
+            } else {
+              noDropFrames += dt;
+              if (noDropFrames > 65) {
+                ball.vx += (ball.x < 280 ? 1.6 : -1.6);
+                ball.vy += 1.0;
+                noDropFrames = 32;
+              }
+            }
+            if (Math.abs(ball.vx) + Math.abs(ball.vy) < .35) {
+              stallFrames += dt;
+              if (stallFrames > 14) {
+                ball.vx += (Math.random() < .5 ? -1 : 1) * 1.5;
+                ball.vy += .8;
+                stallFrames = 0;
+              }
+            } else {
+              stallFrames = 0;
+            }
+          }
+        }
+
+        // Decay nail hit flashes & gate angle smoothly
+        let anyEffect = false;
+        for (const p of pegs) {
+          if (p.hitFlash > 0) {
+            p.hitFlash = Math.max(0, p.hitFlash - .11 * dt);
+            anyEffect = true;
+          }
+        }
+        if (gateAngle > 0.01) {
+          gateAngle *= Math.pow(.82, dt);
+          anyEffect = true;
+        } else {
+          gateAngle = 0;
+        }
+
+        draw();
+        if (state === "launching" || anyEffect) {
+          animationRaf = requestAnimationFrame(animate);
+        }
+      }
+
+      function stepBall(dt) {
+        if (!ball || state !== "launching") return;
+
+        ball.vy += 1.12 * dt;
+        ball.x += ball.vx * dt;
+        ball.y += ball.vy * dt;
+
+        if (!ball.clearedGate && ball.x < 524 && ball.y < 160) {
+          ball.clearedGate = true;
+          gateAngle = .55;
+        }
+
+        // Outer arch / walls
+        if (ball.y < CY) {
+          const rx = RX - ball.r;
+          const ry = RY - ball.r;
+          const u = (ball.x - CX) / rx;
+          const v = (ball.y - CY) / ry;
+          const d = Math.hypot(u, v);
+          if (d > 1) {
+            ball.x = CX + (u / d) * rx;
+            ball.y = CY + (v / d) * ry;
+            let nx = u / rx;
+            let ny = v / ry;
+            const nlen = Math.hypot(nx, ny) || 1;
+            nx /= nlen;
+            ny /= nlen;
+            const dot = ball.vx * nx + ball.vy * ny;
+            if (dot > 0) {
+              const rest = ball.clearedGate ? .34 : .04;
+              ball.vx -= (1 + rest) * dot * nx;
+              ball.vy -= (1 + rest) * dot * ny;
+              ball.vx *= .997;
+              ball.vy *= .997;
+            }
+          }
+        } else {
+          if (ball.x - ball.r < PLAY_LEFT) {
+            ball.x = PLAY_LEFT + ball.r;
+            ball.vx = Math.abs(ball.vx) * .60;
+          }
+          if (ball.x + ball.r > RAIL_RIGHT) {
+            ball.x = RAIL_RIGHT - ball.r;
+            ball.vx = -Math.abs(ball.vx) * .60;
+          }
+          if (!ball.clearedGate) {
+            if (ball.x - ball.r < RAIL_WALL_X + 3) {
+              ball.x = RAIL_WALL_X + 3 + ball.r;
+              ball.vx = Math.abs(ball.vx) * .45;
+            }
+          } else {
+            if (ball.x + ball.r > RAIL_WALL_X - 3) {
+              ball.x = RAIL_WALL_X - 3 - ball.r;
+              ball.vx = -Math.abs(ball.vx) * .60;
+            }
+          }
+        }
+
+        // Fallback safety if weak shot ever dropped back inside launch lane
+        if (!ball.clearedGate && ball.y > 635 && ball.vy > 0) {
+          ball.vy = -35.4;
+        }
+
+        // Tighter nail & divider-cap collisions
+        if (ball.clearedGate && ball.y < CHUTE_TOP + 12) {
+          for (const p of pegs) {
+            const dx = ball.x - p.x;
+            const dy = ball.y - p.y;
+            const min = ball.r + p.r;
+            const d2 = dx * dx + dy * dy;
+            if (d2 > 0 && d2 < min * min) {
+              const d = Math.sqrt(d2);
+              const nx = dx / d;
+              const ny = dy / d;
+              const overlap = min - d;
+              ball.x += nx * overlap;
+              ball.y += ny * overlap;
+              const dot = ball.vx * nx + ball.vy * ny;
+              if (dot < 0) {
+                const bounce = p.kind === "red" ? 1.54 : 1.48;
+                ball.vx -= bounce * dot * nx;
+                ball.vy -= bounce * dot * ny;
+                ball.vx += (Math.random() - .5) * .45;
+                p.hitFlash = 1;
+                tone(p.kind === "red" ? 560 + Math.random() * 140 : 440 + Math.random() * 180, .022, "triangle", .015);
+              }
+            }
+          }
+        }
+
+        // Guide inside 12 orange-yellow chutes
+        if (ball.clearedGate && ball.y >= CHUTE_TOP) {
+          const idx = Math.max(0, Math.min(LANES - 1, Math.floor((ball.x - LANES_LEFT) / LANE_W)));
+          const minX = LANES_LEFT + idx * LANE_W + ball.r + 3;
+          const maxX = LANES_LEFT + (idx + 1) * LANE_W - ball.r - 3;
+          if (ball.x < minX) { ball.x = minX; ball.vx = Math.abs(ball.vx) * .38; }
+          if (ball.x > maxX) { ball.x = maxX; ball.vx = -Math.abs(ball.vx) * .38; }
+        }
+
+        ball.trail.push({ x: ball.x, y: ball.y });
+        if (ball.trail.length > 9) ball.trail.shift();
+
+        if (ball.clearedGate && ball.y >= CHUTE_BOTTOM - ball.r - 3) {
+          const lane = Math.max(0, Math.min(LANES - 1, Math.floor((ball.x - LANES_LEFT) / LANE_W)));
+          ball.x = LANES_LEFT + (lane + .5) * LANE_W;
+          ball.y = CHUTE_BOTTOM - ball.r - 3;
+          ball.vx = 0;
+          ball.vy = 0;
+          settle(lane);
+        }
+      }
+
+      function settle(lane) {
+        if (state !== "launching") return;
+        state = "settling";
+        const won = litLanes.includes(lane);
+        let prize = 0;
+        let bonus = 0;
+        if (won) {
+          prize = wager * multiplier;
+          wallet += prize;
+          stage += 1;
+          if (stage >= 5) {
+            stage = 5;
+            completed = true;
+            bonus = 3;
+            wallet += bonus;
+          }
+          addTrayMarbles(Math.min(6, Math.max(2, Math.ceil((prize + bonus) / 8))));
+          setStatus(completed ? `過五關成功！本局${prize}顆＋過關獎勵${bonus}顆` : `中了第${lane + 1}洞！獲得${prize}顆，進入第${stage}關`);
+          showToast(completed ? `過五關！+${prize + bonus}` : `中獎 +${prize}`);
+          [523, 659, 784, ...(completed ? [1046] : [])].forEach((f, i) => setTimeout(() => tone(f, .17, "sine", .055), i * 95));
+        } else {
+          stage = 0;
+          completed = false;
+          setStatus(`落在第${lane + 1}洞，沒有亮燈；五關進度歸零`);
+          showToast(`沒中・-${wager}`, true);
+          tone(145, .34, "sawtooth", .042);
+        }
+
+        history.unshift({ won, wager, multiplier, lane: lane + 1, prize: prize + bonus });
+        history.splice(6);
+        renderHistory();
+        updateUI();
+        draw();
+
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          settleTimer = null;
+          ball = null;
+          wager = 0;
+          litLanes = [];
+          state = "idle";
+          if (wallet < 1) {
+            wallet = 100;
+            setStatus("彈珠用完了，攤主送你100顆再挑戰！");
+          } else if (completed) {
+            setStatus("五關完成！再投1顆開始新一輪五關挑戰");
+          } else {
+            setStatus("再投入1顆，讓倍率燈開始跑");
+          }
+          updateUI();
+          draw();
+        }, 1250);
+      }
+
+      function renderHistory() {
+        if (!history.length) {
+          historyEl.innerHTML = '<div class="empty">還沒有紀錄</div>';
+          return;
+        }
+        historyEl.innerHTML = history.map(item => `
+          <div class="history-row ${item.won ? "win" : "lose"}">
+            <span>${item.wager}顆 × ${item.multiplier}倍</span>
+            <span>第${item.lane}洞</span>
+            <strong>${item.won ? `+${item.prize}` : "未中"}</strong>
+          </div>`).join("");
+      }
+
+      function reset() {
+        clearInterval(rollingTimer);
+        rollingTimer = null;
+        clearTimeout(settleTimer);
+        settleTimer = null;
+        cancelAnimationFrame(animationRaf);
+        cancelAnimationFrame(chargeRaf);
+        wallet = 300;
+        wager = 0;
+        multiplier = 2;
+        litLanes = [];
+        stage = 0;
+        completed = false;
+        state = "idle";
+        ball = null;
+        gateAngle = 0;
+        history.length = 0;
+        trayMarbles.length = 0;
+        chargeStart = 0;
+        charge = 0;
+        dragMode = false;
+        activePointerId = null;
+        plungerBtn.classList.remove("holding");
+        setPlungerVisual(0);
+        renderTrayMarbles();
+        setStatus("先投入1顆，讓倍率燈開始跑");
+        renderHistory();
+        updateUI();
+        draw();
+      }
+
+      function resizeCanvas() {
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        bgCanvas.width = Math.round(W * dpr);
+        bgCanvas.height = Math.round(H * dpr);
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        paintStaticBackground(bgCtx);
+        draw();
+      }
+
+      /* === Authentic Night-Market Playfield Illustration (cached to offscreen canvas) === */
+      function drawChibiMascot(g, x, y, scale, bodyColor, hatColor, style) {
+        g.save();
+        g.translate(x, y);
+        g.scale(scale, scale);
+
+        // Soft drop shadow
+        g.fillStyle = "rgba(40, 10, 60, .18)";
+        g.beginPath(); g.ellipse(0, 32, 20, 6, 0, 0, Math.PI * 2); g.fill();
+
+        // Little feet & body
+        g.fillStyle = bodyColor;
+        g.strokeStyle = "#3a1647";
+        g.lineWidth = 2.6;
+        g.beginPath(); g.roundRect(-15, 6, 30, 22, 11); g.fill(); g.stroke();
+
+        // Belly star/badge
+        g.fillStyle = "#fff6b0";
+        g.beginPath(); g.arc(0, 17, 6.5, 0, Math.PI * 2); g.fill();
+
+        // Waving arms
+        g.fillStyle = "#fff9ec";
+        g.beginPath(); g.arc(-18, 12, 5.5, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.beginPath(); g.arc(18, 8, 5.5, 0, Math.PI * 2); g.fill(); g.stroke();
+
+        // Round head
+        g.fillStyle = "#fff4df";
+        g.beginPath(); g.arc(0, -10, 19, 0, Math.PI * 2); g.fill(); g.stroke();
+
+        // Cap / helmet / crown
+        g.fillStyle = hatColor;
+        if (style === "crown") {
+          g.beginPath();
+          g.moveTo(-16, -21);
+          g.lineTo(-12, -35);
+          g.lineTo(-4, -26);
+          g.lineTo(0, -39);
+          g.lineTo(4, -26);
+          g.lineTo(12, -35);
+          g.lineTo(16, -21);
+          g.closePath();
+          g.fill(); g.stroke();
+        } else {
+          g.beginPath();
+          g.arc(0, -14, 19.5, Math.PI * 1.05, Math.PI * 1.95);
+          g.closePath();
+          g.fill(); g.stroke();
+          // Pom-pom
+          g.fillStyle = "#ffe952";
+          g.beginPath(); g.arc(0, -35, 5, 0, Math.PI * 2); g.fill(); g.stroke();
+        }
+
+        // Cute eyes & rosy cheeks
+        g.fillStyle = "#2b1236";
+        g.beginPath(); g.ellipse(-6.5, -10, 2.3, 3.2, 0, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(6.5, -10, 2.3, 3.2, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#fff";
+        g.beginPath(); g.arc(-7.3, -11.3, 1, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(5.7, -11.3, 1, 0, Math.PI * 2); g.fill();
+
+        g.fillStyle = "rgba(255, 110, 150, .55)";
+        g.beginPath(); g.ellipse(-11.5, -6, 3.5, 2.2, 0, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(11.5, -6, 3.5, 2.2, 0, 0, Math.PI * 2); g.fill();
+
+        // Cheerful smile
+        g.strokeStyle = "#3a1647";
+        g.lineWidth = 2;
+        g.beginPath(); g.arc(0, -6.5, 4.5, .15 * Math.PI, .85 * Math.PI); g.stroke();
+
+        g.restore();
+      }
+
+      function paintStaticBackground(g) {
+        g.clearRect(0, 0, W, H);
+
+        // Dark outer backing behind the yellow arch frame
+        g.fillStyle = "#f4b900";
+        g.fillRect(0, 0, W, H);
+
+        // Clip inside the arch + playfield interior
+        g.save();
+        g.beginPath();
+        g.moveTo(PLAY_LEFT, H);
+        g.lineTo(PLAY_LEFT, CY);
+        g.ellipse(CX, CY, RX, RY, 0, Math.PI, 0, false);
+        g.lineTo(RAIL_RIGHT, H);
+        g.closePath();
+        g.clip();
+
+        // 1. Upper sunny carnival sky
+        const sky = g.createLinearGradient(0, 25, 0, 495);
+        sky.addColorStop(0, "#3db6ff");
+        sky.addColorStop(.52, "#9be5ff");
+        sky.addColorStop(.86, "#fff5cc");
+        sky.addColorStop(1, "#ffd0e8");
+        g.fillStyle = sky;
+        g.fillRect(0, 0, W, 505);
+
+        // Soft cartoon clouds
+        g.fillStyle = "rgba(255, 255, 255, .82)";
+        const clouds = [[110, 125, 28], [138, 120, 34], [168, 126, 24], [435, 112, 26], [464, 108, 32], [492, 116, 22]];
+        for (const [cx, cy, cr] of clouds) {
+          g.beginPath(); g.arc(cx, cy, cr, 0, Math.PI * 2); g.fill();
+        }
+
+        // Whimsical night-market / carnival castle backdrop
+        g.save();
+        g.fillStyle = "#b799ff";
+        g.fillRect(195, 250, 170, 210);
+        g.fillStyle = "#d3bfff";
+        g.fillRect(236, 200, 88, 250);
+        // Side turrets
+        g.fillStyle = "#98c6ff";
+        g.fillRect(160, 290, 46, 175);
+        g.fillRect(354, 290, 46, 175);
+        // Cone roofs
+        const roofs = [
+          [236, 200, 88, 68, "#ff689d"],
+          [160, 290, 46, 46, "#ffd238"],
+          [354, 290, 46, 46, "#ffd238"],
+        ];
+        for (const [rx, ry, rw, rh, col] of roofs) {
+          g.fillStyle = col;
+          g.beginPath();
+          g.moveTo(rx - 5, ry);
+          g.lineTo(rx + rw / 2, ry - rh);
+          g.lineTo(rx + rw + 5, ry);
+          g.closePath();
+          g.fill();
+          g.strokeStyle = "rgba(75, 24, 98, .28)";
+          g.lineWidth = 2;
+          g.stroke();
+        }
+        // Castle gate arch
+        g.fillStyle = "#7b43b8";
+        g.beginPath(); g.roundRect(262, 370, 36, 80, [18, 18, 0, 0]); g.fill();
+        g.restore();
+
+        // Festive floating balloons & bubbles
+        const balloons = [
+          [82, 182, 14, "#ff5c8d"], [484, 175, 14, "#40d9c8"],
+          [122, 232, 11, "#ffe047"], [446, 224, 12, "#ff973b"],
+        ];
+        for (const [bx, by, br, bc] of balloons) {
+          g.strokeStyle = "rgba(90, 45, 120, .35)";
+          g.lineWidth = 1.4;
+          g.beginPath(); g.moveTo(bx, by + br); g.lineTo(bx + 2, by + br + 24); g.stroke();
+          g.fillStyle = bc;
+          g.beginPath(); g.arc(bx, by, br, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "rgba(255,255,255,.58)";
+          g.beginPath(); g.arc(bx - br * .35, by - br * .35, br * .28, 0, Math.PI * 2); g.fill();
+        }
+
+        // Festive triangle bunting pennants curving beneath the arch
+        const flagColors = ["#ff3d68", "#ffd82e", "#35d47b", "#38b6ff", "#ff8c2b", "#b65cff"];
+        for (let i = 0; i < 15; i++) {
+          const t = (i + .5) / 15;
+          const fx = 62 + t * 438;
+          const fy = 112 - Math.sin(t * Math.PI) * 32;
+          g.fillStyle = flagColors[i % flagColors.length];
+          g.beginPath();
+          g.moveTo(fx - 12, fy);
+          g.lineTo(fx + 12, fy);
+          g.lineTo(fx, fy + 22);
+          g.closePath();
+          g.fill();
+        }
+
+        // Board Center Title Ribbon ("B.B. NIGHT")
+        g.save();
+        g.font = "900 22px system-ui, sans-serif";
+        g.textAlign = "center";
+        g.lineWidth = 5;
+        g.strokeStyle = "#fff7c8";
+        g.strokeText("B.B. NIGHT", 280, 96);
+        g.fillStyle = "#e3246b";
+        g.fillText("B.B. NIGHT", 280, 96);
+        g.restore();
+
+        // 2. Iconic Pink & White Radial Sunburst at bottom half (matching photo!)
+        g.save();
+        g.beginPath();
+        g.rect(0, 470, W, H - 470);
+        g.clip();
+        const sunX = 280;
+        const sunY = 635;
+        const rays = 24;
+        for (let i = 0; i < rays; i++) {
+          const a1 = (i / rays) * Math.PI * 2;
+          const a2 = ((i + 1) / rays) * Math.PI * 2;
+          g.fillStyle = i % 2 === 0 ? "#ff529f" : "#ffe6f2";
+          g.beginPath();
+          g.moveTo(sunX, sunY);
+          g.lineTo(sunX + Math.cos(a1) * 520, sunY + Math.sin(a1) * 520);
+          g.lineTo(sunX + Math.cos(a2) * 520, sunY + Math.sin(a2) * 520);
+          g.closePath();
+          g.fill();
+        }
+        // Soft warm white radial glow at chute center
+        const centerGlow = g.createRadialGradient(sunX, 610, 10, sunX, 610, 260);
+        centerGlow.addColorStop(0, "rgba(255,255,255,.32)");
+        centerGlow.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = centerGlow;
+        g.fillRect(0, 470, W, H - 470);
+        g.restore();
+
+        // 3. Row of Cute Chibi Night-Market Mascots right above the chutes
+        drawChibiMascot(g, 96, 502, .88, "#31b9ff", "#1c7be8", "cap");
+        drawChibiMascot(g, 188, 498, .92, "#ff689b", "#e0246b", "cap");
+        drawChibiMascot(g, 280, 492, 1.02, "#ffb924", "#ffe847", "crown");
+        drawChibiMascot(g, 372, 498, .92, "#46d887", "#199f57", "cap");
+        drawChibiMascot(g, 464, 502, .88, "#a664ff", "#6e29d4", "cap");
+
+        // 4. Right Launch Lane Background Channel
+        g.fillStyle = "rgba(32, 16, 48, .20)";
+        g.fillRect(RAIL_WALL_X, CY, RAIL_RIGHT - RAIL_WALL_X, H - CY);
+
+        // Inner vertical separator rail between lane 12 and launch track
+        const railGrad = g.createLinearGradient(RAIL_WALL_X - 3, 0, RAIL_WALL_X + 3, 0);
+        railGrad.addColorStop(0, "#ffe463");
+        railGrad.addColorStop(.5, "#f7a800");
+        railGrad.addColorStop(1, "#9e5c00");
+        g.fillStyle = railGrad;
+        g.beginPath();
+        g.roundRect(RAIL_WALL_X - 3, CY - 4, 6, CHUTE_BOTTOM - CY + 16, 3);
+        g.fill();
+
+        // 5. Slanted Clear Acrylic Marble Return Ramp below the 12 chutes (like photos!)
+        g.save();
+        g.beginPath();
+        g.moveTo(PLAY_LEFT, CHUTE_BOTTOM + 4);
+        g.lineTo(LANES_RIGHT, CHUTE_BOTTOM + 24);
+        g.lineTo(LANES_RIGHT, CHUTE_BOTTOM + 38);
+        g.lineTo(PLAY_LEFT, CHUTE_BOTTOM + 18);
+        g.closePath();
+        const rampGrad = g.createLinearGradient(0, CHUTE_BOTTOM + 4, 0, CHUTE_BOTTOM + 38);
+        rampGrad.addColorStop(0, "rgba(255, 255, 255, .48)");
+        rampGrad.addColorStop(.45, "rgba(255, 238, 250, .20)");
+        rampGrad.addColorStop(1, "rgba(180, 45, 110, .26)");
+        g.fillStyle = rampGrad;
+        g.fill();
+        g.strokeStyle = "rgba(255, 255, 255, .68)";
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.moveTo(PLAY_LEFT, CHUTE_BOTTOM + 5);
+        g.lineTo(LANES_RIGHT, CHUTE_BOTTOM + 25);
+        g.stroke();
+        g.restore();
+
+        g.restore();
+
+        // 6. Molded Yellow Inner Arch Frame around Playfield (like the photo's yellow arch rail!)
+        g.save();
+        g.strokeStyle = "#8d5800";
+        g.lineWidth = 14;
+        g.beginPath();
+        g.moveTo(PLAY_LEFT - 5, H + 4);
+        g.lineTo(PLAY_LEFT - 5, CY);
+        g.ellipse(CX, CY, RX + 5, RY + 5, 0, Math.PI, 0, false);
+        g.lineTo(RAIL_RIGHT + 5, H + 4);
+        g.stroke();
+
+        const archGrad = g.createLinearGradient(0, 0, W, 0);
+        archGrad.addColorStop(0, "#ffd82a");
+        archGrad.addColorStop(.2, "#fff07c");
+        archGrad.addColorStop(.5, "#ffcf14");
+        archGrad.addColorStop(.85, "#ffea68");
+        archGrad.addColorStop(1, "#e5a300");
+        g.strokeStyle = archGrad;
+        g.lineWidth = 10;
+        g.beginPath();
+        g.moveTo(PLAY_LEFT - 5, H + 4);
+        g.lineTo(PLAY_LEFT - 5, CY);
+        g.ellipse(CX, CY, RX + 5, RY + 5, 0, Math.PI, 0, false);
+        g.lineTo(RAIL_RIGHT + 5, H + 4);
+        g.stroke();
+
+        // Corner mounting screws on upper yellow housing outside arch
+        for (const [sx, sy] of [[26, 28], [W - 26, 28], [22, 66], [W - 22, 66]]) {
+          g.fillStyle = "#8a5a00";
+          g.beginPath(); g.arc(sx, sy, 5, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#e8eef5";
+          g.beginPath(); g.arc(sx - .5, sy - .5, 4, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = "#5f6b7a";
+          g.lineWidth = 1.2;
+          g.beginPath(); g.moveTo(sx - 2.5, sy - 2.5); g.lineTo(sx + 2.5, sy + 2.5); g.stroke();
+        }
+        g.restore();
+      }
+
+      function drawRedBumperPeg(x, y, hitFlash) {
+        // Diagonal cast shadow on board
+        ctx.save();
+        ctx.strokeStyle = "rgba(42, 8, 28, .28)";
+        ctx.lineWidth = 5.5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + 8, y + 9);
+        ctx.stroke();
+
+        // Board insertion collar
+        ctx.fillStyle = "#5c0814";
+        ctx.beginPath(); ctx.ellipse(x, y + .5, 3.8, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Upright 3D orange-red plastic-sleeved post
+        const cyl = ctx.createLinearGradient(x - 3.5, 0, x + 3.5, 0);
+        cyl.addColorStop(0, "#ffa066");
+        cyl.addColorStop(.45, "#f23026");
+        cyl.addColorStop(1, "#7d090a");
+        ctx.fillStyle = cyl;
+        ctx.beginPath();
+        ctx.roundRect(x - 3.2, y - 12, 6.4, 12.5, 3);
+        ctx.fill();
+
+        // Glossy dome cap
+        const cap = ctx.createRadialGradient(x - 1, y - 12.5, .5, x, y - 11.5, 3.8);
+        cap.addColorStop(0, "#ffffff");
+        cap.addColorStop(.38, "#ff7854");
+        cap.addColorStop(1, "#b50c12");
+        ctx.fillStyle = cap;
+        ctx.beginPath(); ctx.arc(x, y - 11.5, 3.4, 0, Math.PI * 2); ctx.fill();
+
+        if (hitFlash > 0) {
+          ctx.globalAlpha = hitFlash * .8;
+          ctx.strokeStyle = "#fff5a8";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(x, y - 6, 6 + (1 - hitFlash) * 7, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawSteelNail(x, y, hitFlash) {
+        // Slender upright silver nail with spherical steel head (matches YouTube frame!)
+        ctx.save();
+        // Tiny board puncture dot
+        ctx.fillStyle = "rgba(38, 18, 44, .52)";
+        ctx.beginPath(); ctx.ellipse(x, y, 1.8, 1.1, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Long sharp diagonal nail shadow
+        ctx.strokeStyle = "rgba(28, 10, 38, .25)";
+        ctx.lineWidth = 1.6;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + 7, y + 9);
+        ctx.stroke();
+
+        // Slender angled steel nail shank
+        const shank = ctx.createLinearGradient(x - 1.4, 0, x + 1.4, 0);
+        shank.addColorStop(0, "#8794a3");
+        shank.addColorStop(.45, "#ffffff");
+        shank.addColorStop(1, "#3f4954");
+        ctx.strokeStyle = shank;
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + .8, y - 12.5);
+        ctx.stroke();
+
+        // Spherical silver ball-tip nailhead
+        const hx = x + .8;
+        const hy = y - 13;
+        const head = ctx.createRadialGradient(hx - 1.1, hy - 1.1, .3, hx, hy, 3.2);
+        head.addColorStop(0, "#ffffff");
+        head.addColorStop(.48, "#e2eaf3");
+        head.addColorStop(1, "#576473");
+        ctx.fillStyle = head;
+        ctx.beginPath(); ctx.arc(hx, hy, 2.9, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(40, 48, 58, .55)";
+        ctx.lineWidth = .7;
+        ctx.stroke();
+
+        if (hitFlash > 0) {
+          ctx.globalAlpha = hitFlash * .75;
+          ctx.strokeStyle = "#fff5a8";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(x, y - 6, 5 + (1 - hitFlash) * 6, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        ctx.drawImage(bgCanvas, 0, 0, W, H);
+
+        // One-way wire gate at top exit of launch lane
+        ctx.save();
+        ctx.translate(RAIL_WALL_X, CY - 2);
+        ctx.rotate(-gateAngle);
+        ctx.strokeStyle = "#f2f7ff";
+        ctx.lineWidth = 3;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(14, -46);
+        ctx.stroke();
+        ctx.fillStyle = "#c8d4e3";
+        ctx.beginPath(); ctx.arc(0, 0, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // Draw 3D upright red bumper pegs & thin steel nails sorted top-to-bottom
+        for (const p of pegs) {
+          if (p.kind === "cap") continue;
+          if (p.kind === "red") drawRedBumperPeg(p.x, p.y, p.hitFlash);
+          else drawSteelNail(p.x, p.y, p.hitFlash);
+        }
+
+        // 12 Chutes: Slot Recessed Floor, Embedded Red LEDs, and Tall Orange-Yellow Vertical Dividers
+        ctx.fillStyle = "rgba(42, 12, 58, .28)";
+        ctx.fillRect(LANES_LEFT, CHUTE_TOP, LANES_RIGHT - LANES_LEFT, CHUTE_BOTTOM - CHUTE_TOP + 6);
+
+        for (let i = 0; i < LANES; i++) {
+          const lx = LANES_LEFT + i * LANE_W;
+          const cx = lx + LANE_W / 2;
+          const lit = litLanes.includes(i);
+
+          // Inner chute trough
+          ctx.fillStyle = lit ? "rgba(255, 65, 90, .28)" : "rgba(255, 236, 200, .18)";
+          ctx.fillRect(lx + 4, CHUTE_TOP + 6, LANE_W - 8, CHUTE_BOTTOM - CHUTE_TOP - 8);
+
+          // Vertical shiny steel leaf contact strip inside each chute (matches YouTube frame!)
+          const strip = ctx.createLinearGradient(cx - 3.5, 0, cx + 3.5, 0);
+          strip.addColorStop(0, "#758291");
+          strip.addColorStop(.45, "#f2f7fc");
+          strip.addColorStop(1, "#4e5864");
+          ctx.fillStyle = strip;
+          ctx.fillRect(cx - 3, CHUTE_TOP + 32, 6, CHUTE_BOTTOM - CHUTE_TOP - 54);
+
+          // Embedded Red LED Indicator inside upper slot opening (matches photo!)
+          if (lit) {
+            const bloom = ctx.createRadialGradient(cx, CHUTE_TOP + 24, 2, cx, CHUTE_TOP + 24, 26);
+            bloom.addColorStop(0, "rgba(255, 248, 195, 1)");
+            bloom.addColorStop(.32, "rgba(255, 42, 58, .92)");
+            bloom.addColorStop(1, "rgba(255, 42, 58, 0)");
+            ctx.fillStyle = bloom;
+            ctx.fillRect(lx - 8, CHUTE_TOP - 4, LANE_W + 16, 56);
+          }
+
+          // LED socket bezel
+          ctx.fillStyle = "#2b0c18";
+          ctx.beginPath(); ctx.arc(cx, CHUTE_TOP + 24, 9, 0, Math.PI * 2); ctx.fill();
+
+          if (lit) {
+            const bulb = ctx.createRadialGradient(cx - 1.5, CHUTE_TOP + 22.5, 1, cx, CHUTE_TOP + 24, 7.6);
+            bulb.addColorStop(0, "#fffbe0");
+            bulb.addColorStop(.45, "#ff3344");
+            bulb.addColorStop(1, "#a60016");
+            ctx.fillStyle = bulb;
+            ctx.beginPath(); ctx.arc(cx, CHUTE_TOP + 24, 7.5, 0, Math.PI * 2); ctx.fill();
+          } else {
+            ctx.fillStyle = "#4d1320";
+            ctx.beginPath(); ctx.arc(cx, CHUTE_TOP + 24, 6.4, 0, Math.PI * 2); ctx.fill();
+          }
+
+          // Lane number label near bottom
+          ctx.fillStyle = lit ? "#fff9bf" : "rgba(255, 245, 215, .90)";
+          ctx.font = "900 13px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(String(i + 1), cx, CHUTE_BOTTOM - 7);
+        }
+
+        // 13 Tall 3D Orange-Yellow Plastic Divider Slats with upright silver pins & front screw heads
+        for (let i = 0; i <= LANES; i++) {
+          const sx = LANES_LEFT + i * LANE_W;
+          // Shadow
+          ctx.fillStyle = "rgba(58, 14, 38, .35)";
+          ctx.beginPath();
+          ctx.roundRect(sx - 2, CHUTE_TOP - 2, 7.5, CHUTE_BOTTOM - CHUTE_TOP + 8, 3.5);
+          ctx.fill();
+
+          // 3D orange-yellow slat body
+          const slatGrad = ctx.createLinearGradient(sx - 3.5, 0, sx + 3.5, 0);
+          slatGrad.addColorStop(0, "#ffd452");
+          slatGrad.addColorStop(.48, "#ff9e14");
+          slatGrad.addColorStop(1, "#c26100");
+          ctx.fillStyle = slatGrad;
+          ctx.beginPath();
+          ctx.roundRect(sx - 3.5, CHUTE_TOP - 4, 7, CHUTE_BOTTOM - CHUTE_TOP + 8, 3.5);
+          ctx.fill();
+
+          // Two tiny silver front pin/screw heads on divider bar + upright silver pin tip on top
+          ctx.fillStyle = "#e8f0f8";
+          ctx.beginPath(); ctx.arc(sx, CHUTE_TOP + 12, 1.6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(sx, CHUTE_BOTTOM - 22, 1.6, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#cbd6e2";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(sx, CHUTE_TOP - 3); ctx.lineTo(sx, CHUTE_TOP - 11); ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(sx, CHUTE_TOP - 11.5, 2.1, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Translucent horizontal acrylic retaining bar across the 12 chutes (matches YouTube frame!)
+        ctx.fillStyle = "rgba(255, 255, 255, .20)";
+        ctx.fillRect(LANES_LEFT - 2, CHUTE_TOP + 46, LANES_RIGHT - LANES_LEFT + 4, 14);
+        ctx.strokeStyle = "rgba(255, 255, 255, .42)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(LANES_LEFT - 2, CHUTE_TOP + 46, LANES_RIGHT - LANES_LEFT + 4, 14);
+
+        // Internal Launch Plunger & Steel Spring inside right launch lane
+        const compress = state === "locked" ? charge * 32 : 0;
+        const strikerY = LAUNCH_Y + 10 + compress;
+        const springBottomY = H - 6;
+        const coils = 8;
+        ctx.save();
+        ctx.strokeStyle = "#cfd9e6";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let c = 0; c <= coils; c++) {
+          const cy = strikerY + 6 + (c / coils) * (springBottomY - strikerY - 8);
+          const cx = LAUNCH_X + (c % 2 === 0 ? -7 : 7);
+          if (c === 0) ctx.moveTo(LAUNCH_X, strikerY + 5);
+          else ctx.lineTo(cx, cy);
+        }
+        ctx.stroke();
+
+        // Brass/steel plunger striker head
+        const headGrad = ctx.createLinearGradient(LAUNCH_X - 10, 0, LAUNCH_X + 10, 0);
+        headGrad.addColorStop(0, "#b8c4d2");
+        headGrad.addColorStop(.45, "#ffffff");
+        headGrad.addColorStop(1, "#5c6775");
+        ctx.fillStyle = headGrad;
+        ctx.beginPath();
+        ctx.roundRect(LAUNCH_X - 10, strikerY, 20, 9, 3);
+        ctx.fill();
+        ctx.restore();
+
+        // Ready steel marble resting on striker before launch, or active flying marble
+        const activeBall = ball || (state !== "settling" ? { x: LAUNCH_X, y: strikerY - 9, r: 9, trail: [] } : null);
+        if (activeBall) {
+          if (activeBall.trail?.length) {
+            activeBall.trail.forEach((t, idx) => {
+              ctx.globalAlpha = ((idx + 1) / activeBall.trail.length) * .16;
+              ctx.fillStyle = "#ffffff";
+              ctx.beginPath();
+              ctx.arc(t.x, t.y, activeBall.r * .6, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+          }
+
+          // Ball shadow
+          ctx.fillStyle = "rgba(25, 8, 42, .28)";
+          ctx.beginPath();
+          ctx.arc(activeBall.x + 2, activeBall.y + 3, activeBall.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Glossy steel marble
+          const bg = ctx.createRadialGradient(
+            activeBall.x - 3, activeBall.y - 3.5, 1,
+            activeBall.x, activeBall.y, activeBall.r + 1.5
+          );
+          bg.addColorStop(0, "#ffffff");
+          bg.addColorStop(.32, "#e8f2fc");
+          bg.addColorStop(.70, "#8ea1b5");
+          bg.addColorStop(1, "#333f4d");
+          ctx.fillStyle = bg;
+          ctx.beginPath();
+          ctx.arc(activeBall.x, activeBall.y, activeBall.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,.78)";
+          ctx.lineWidth = .9;
+          ctx.stroke();
+        }
+
+        // Subtle acrylic glass diagonal reflection across playfield
+        ctx.save();
+        const glare = ctx.createLinearGradient(0, 0, W * .75, H * .55);
+        glare.addColorStop(0, "rgba(255,255,255,.15)");
+        glare.addColorStop(.35, "rgba(255,255,255,.04)");
+        glare.addColorStop(.36, "rgba(255,255,255,0)");
+        ctx.fillStyle = glare;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+
+      // Event Wiring
+      actionBtn.addEventListener("click", handleActionClick);
+      coinSlotBtn.addEventListener("click", handleDiegeticInsert);
+      hopperBtn.addEventListener("click", handleDiegeticInsert);
+      betButtons.forEach(btn => btn.addEventListener("click", () => addBet(btn.dataset.add)));
+
+      plungerBtn.addEventListener("pointerdown", beginCharge);
+      window.addEventListener("pointermove", moveCharge);
+      window.addEventListener("pointerup", releaseCharge);
+      window.addEventListener("pointercancel", releaseCharge);
+
+      window.addEventListener("keydown", ev => {
+        if (ev.code === "Space" && state === "locked" && !chargeStart) beginCharge(ev);
+      });
+      window.addEventListener("keyup", ev => {
+        if (ev.code === "Space" && chargeStart) releaseCharge(ev);
+      });
+
+      soundBtn.addEventListener("click", () => {
+        muted = !muted;
+        soundBtn.textContent = muted ? "🔇" : "🔊";
+      });
+      resetBtn.addEventListener("click", reset);
+      window.addEventListener("resize", resizeCanvas);
+
+      resizeCanvas();
+      updateUI();
+      draw();
+    })();
+  </script>
+</body>
+</html>
