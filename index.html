@@ -202,7 +202,7 @@
       transition: transform .08s;
     }
     .coin-mech:hover { filter: brightness(1.05); }
-    .coin-mech:active { transform: translateY(1px); }
+    .coin-mech:active, .coin-mech.pressing { transform: translateY(2px) scale(.97); filter: brightness(1.12); }
     .coin-rivets {
       width: 100%;
       display: flex;
@@ -289,7 +289,7 @@
 
     .score-grid {
       display: grid;
-      grid-template-columns: 78px minmax(0, 1fr);
+      grid-template-columns: 88px minmax(0, 1fr);
       gap: 8px;
       align-items: stretch;
     }
@@ -318,7 +318,7 @@
       display: inline-grid;
       place-items: center;
       font-family: "SFMono-Regular", Menlo, Consolas, monospace;
-      font-size: clamp(1.45rem, 3.6vw, 2.15rem);
+      font-size: clamp(1.22rem, 3.1vw, 1.82rem);
       font-weight: 900;
       line-height: 1;
       font-variant-numeric: tabular-nums;
@@ -446,7 +446,7 @@
       transition: transform .08s;
     }
     .marble-hopper:hover { filter: brightness(1.04); }
-    .marble-hopper:active { transform: translateY(1px); }
+    .marble-hopper:active, .marble-hopper.pressing { transform: translateY(2px) scale(.97); filter: brightness(1.1); }
     .hopper-cup {
       position: relative;
       width: 46px; height: 46px;
@@ -932,6 +932,185 @@
     .toast.show { transform: translate(-50%, 0) scale(1); opacity: 1; }
     .toast.bad { color: white; background: #e82f4e; border-color: #ffb8c6; }
 
+    /* === Celebration Fireworks Canvas & Modals (Refill + 5-Stage Victory) === */
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 40;
+      display: none;
+    }
+    #celebrationCanvas.active { display: block; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 41;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(16, 4, 28, .72);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      position: relative;
+      width: min(420px, 100%);
+      padding: 22px 20px 20px;
+      border-radius: 22px;
+      border: 3px solid var(--gold);
+      background: linear-gradient(165deg, #3b125e 0%, #24093d 55%, #160426 100%);
+      box-shadow: 0 22px 60px rgba(0,0,0,.65), 0 0 32px rgba(255, 216, 56, .28);
+      text-align: center;
+      transform: scale(.86) translateY(16px);
+      transition: transform .28s cubic-bezier(.2, 1.4, .45, 1);
+    }
+    .modal-backdrop.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 1000;
+      color: #ffe86b;
+      text-shadow: 0 2px 10px rgba(0,0,0,.5);
+    }
+    .modal-sub {
+      margin: 6px 0 16px;
+      color: #ebd8ff;
+      font-size: .92rem;
+      font-weight: 700;
+    }
+
+    /* Refill Picker */
+    .refill-presets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .refill-chip {
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 224, 128, .35);
+      background: linear-gradient(180deg, rgba(255, 216, 56, .22), rgba(255, 140, 40, .12));
+      color: #fff8dc;
+      font-weight: 950;
+      cursor: pointer;
+      transition: transform .08s, border-color .15s, background .15s;
+    }
+    .refill-chip:hover {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(255, 216, 56, .34), rgba(255, 140, 40, .22));
+      transform: translateY(-1px);
+    }
+    .refill-chip strong { display: block; font-size: 1.15rem; color: #ffe566; }
+    .refill-chip small { font-size: .75rem; color: #ead7ff; }
+    .refill-custom {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .refill-custom input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 224, 128, .35);
+      background: #140424;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 900;
+      text-align: center;
+      outline: none;
+    }
+    .refill-custom input:focus { border-color: var(--gold); }
+    .modal-cta {
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ffe75c, #f5aa00);
+      color: #3d1800;
+      font-weight: 1000;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #9f6500;
+      white-space: nowrap;
+    }
+    .modal-cta:active { transform: translateY(3px); box-shadow: 0 1px 0 #9f6500; }
+
+    /* Victory Celebration Card */
+    .victory-card {
+      border-color: #fff49c;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 224, 86, .28), transparent 62%),
+        linear-gradient(165deg, #5c1366 0%, #340a4f 52%, #1a042b 100%);
+      box-shadow: 0 0 48px rgba(255, 210, 52, .52), 0 24px 64px rgba(0,0,0,.72);
+    }
+    .victory-trophy {
+      display: inline-grid;
+      place-items: center;
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      font-size: 2.6rem;
+      background: radial-gradient(circle at 35% 30%, #fffbe0, #ffd426 55%, #cf7b00 100%);
+      border: 3px solid #fff;
+      box-shadow: 0 0 24px rgba(255, 224, 80, .85);
+      animation: trophy-bounce .75s ease-in-out infinite alternate;
+    }
+    @keyframes trophy-bounce {
+      0% { transform: translateY(0) rotate(-4deg) scale(1); }
+      100% { transform: translateY(-6px) rotate(4deg) scale(1.06); }
+    }
+    .victory-breakdown {
+      display: grid;
+      gap: 7px;
+      margin: 12px 0 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(16, 4, 28, .55);
+      border: 1px solid rgba(255, 224, 128, .28);
+      font-size: .92rem;
+    }
+    .victory-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #f0dfff;
+    }
+    .victory-row strong { color: #ffe86b; font-weight: 950; }
+    .victory-total {
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 224, 128, .32);
+      font-size: 1.15rem;
+      font-weight: 1000;
+      color: #fff;
+    }
+    .victory-total strong {
+      font-size: 1.42rem;
+      color: #59ee8d;
+      text-shadow: 0 0 12px rgba(89, 238, 141, .55);
+    }
+    .victory-btn {
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 1.05rem;
+    }
+
     @media (max-width: 920px) {
       main { grid-template-columns: 1fr; }
       .side-panel { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1012,7 +1191,7 @@
             <!-- 上方黃色機頭箱：投珠器 + B.B. NIGHT跑燈面板 + 黃色投珠斗 -->
             <div class="headbox">
               <div class="headbox-inner">
-                <button class="coin-mech" id="coinSlotBtn" type="button" title="投入1顆彈珠">
+                <button class="coin-mech" id="coinSlotBtn" type="button" title="點擊投1顆／定倍後長按連投">
                   <div class="coin-rivets" aria-hidden="true"><span></span><span></span></div>
                   <div class="coin-slot-bezel" aria-hidden="true"><div class="coin-slot-slit"></div></div>
                   <div class="coin-reject" aria-hidden="true"></div>
@@ -1028,8 +1207,8 @@
                     <div class="led-counter-box">
                       <span class="digital-label">投珠數</span>
                       <div class="digital-wrap">
-                        <span class="digital-ghost" aria-hidden="true">88</span>
-                        <span class="digital" id="wagerDisplay">00</span>
+                        <span class="digital-ghost" aria-hidden="true">888</span>
+                        <span class="digital" id="wagerDisplay">000</span>
                       </div>
                     </div>
 
@@ -1055,7 +1234,7 @@
                   </div>
                 </div>
 
-                <button class="marble-hopper" id="hopperBtn" type="button" title="從進珠杯投入1顆彈珠">
+                <button class="marble-hopper" id="hopperBtn" type="button" title="點擊投1顆／定倍後長按連投">
                   <div class="hopper-cup" aria-hidden="true">
                     <div class="hopper-hole"></div>
                     <div class="hopper-ball" id="hopperBall"></div>
@@ -1180,7 +1359,7 @@
               <button class="bet-btn" data-add="1" disabled>+1</button>
               <button class="bet-btn" data-add="5" disabled>+5</button>
               <button class="bet-btn" data-add="10" disabled>+10</button>
-              <button class="bet-btn" data-add="max" disabled>MAX 99</button>
+              <button class="bet-btn" data-add="max" disabled>MAX 199</button>
             </div>
           </div>
         </section>
@@ -1195,6 +1374,7 @@
               <div class="rule-chip"><strong>8×</strong><small>2個洞</small></div>
               <div class="rule-chip"><strong>10×</strong><small>1個洞</small></div>
             </div>
+            <p style="margin:10px 0 0;font-size:.8rem;color:#ffe680;font-weight:800;">🏆 過五關大獎：加送 100 顆 ＋ 第 5 關獎金翻倍！</p>
           </div>
         </section>
 
@@ -1204,9 +1384,9 @@
             <ol class="steps">
               <li>按左下角紅色圓鈕（或點投珠口／進珠杯）投入1顆啟動跑燈</li>
               <li>再按一次同顆圓鈕「停燈」，決定倍率與紅燈亮洞</li>
-              <li>倍率確定後可追加投珠（最多99顆）</li>
+              <li>倍率確定後可長按上方投珠口／進珠杯或用按鈕追加（最多199顆）</li>
               <li>往下拉或壓住右側彈簧拉桿，放開發射</li>
-              <li>落進亮紅燈的球道即獲投珠×倍率，連過五關再送3顆</li>
+              <li>落進亮紅燈的球道即獲投珠×倍率；連過五關加送100顆＋獎金翻倍</li>
             </ol>
           </div>
         </section>
@@ -1221,6 +1401,40 @@
     </main>
   </div>
   <div class="toast" id="toast"></div>
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
+  <!-- 沒彈珠時自選補珠數視窗 -->
+  <div class="modal-backdrop" id="refillModal" role="dialog" aria-modal="true" aria-labelledby="refillTitle">
+    <div class="modal-card">
+      <h2 class="modal-title" id="refillTitle">彈珠用完了！要補幾顆？</h2>
+      <p class="modal-sub">向夜市攤主挑選補充數量，或自訂想要的顆數</p>
+      <div class="refill-presets">
+        <button class="refill-chip" type="button" data-refill="50"><strong>+50 顆</strong><small>試試手氣</small></button>
+        <button class="refill-chip" type="button" data-refill="100"><strong>+100 顆</strong><small>經典小盤</small></button>
+        <button class="refill-chip" type="button" data-refill="300"><strong>+300 顆</strong><small>暢玩大盤</small></button>
+        <button class="refill-chip" type="button" data-refill="500"><strong>+500 顆</strong><small>重注挑戰</small></button>
+      </div>
+      <div class="refill-custom">
+        <input id="refillInput" type="number" min="1" max="9999" step="1" value="200" aria-label="自訂補充彈珠顆數" />
+        <button class="modal-cta" id="refillSubmitBtn" type="button">領取自訂</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 成功過五關恭喜動畫與大獎視窗 -->
+  <div class="modal-backdrop" id="victoryModal" role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
+    <div class="modal-card victory-card">
+      <div class="victory-trophy" aria-hidden="true">🏆</div>
+      <h2 class="modal-title" id="victoryTitle">恭喜成功過五關！</h2>
+      <p class="modal-sub">連續五關命中亮燈・榮獲夜市彈珠王大獎</p>
+      <div class="victory-breakdown">
+        <div class="victory-row"><span>第 5 關中獎</span><strong id="victoryRoundPrize">+0 顆</strong></div>
+        <div class="victory-row"><span>過五關獎勵（100＋獎金翻倍）</span><strong id="victoryBonusPrize">+100 顆</strong></div>
+        <div class="victory-row victory-total"><span>本局合計進帳</span><strong id="victoryTotalPrize">+100 顆</strong></div>
+      </div>
+      <button class="modal-cta victory-btn" id="victoryCloseBtn" type="button">收下大獎・繼續挑戰</button>
+    </div>
+  </div>
 
   <script>
     (() => {
@@ -1229,6 +1443,7 @@
       const W = 600;
       const H = 720;
       const LANES = 12;
+      const MAX_WAGER = 199;
       const MULTIPLIERS = [2, 4, 6, 8, 10];
       const LIT_COUNTS = Object.freeze({ 2: 4, 4: 3, 6: 2, 8: 2, 10: 1 });
       const WEIGHTS = [34, 27, 20, 12, 7];
@@ -1274,6 +1489,17 @@
       const resetBtn = document.querySelector("#resetBtn");
       const toast = document.querySelector("#toast");
       const historyEl = document.querySelector("#history");
+      const celebrationCanvas = document.querySelector("#celebrationCanvas");
+      const celebrationCtx = celebrationCanvas.getContext("2d");
+      const refillModal = document.querySelector("#refillModal");
+      const refillInput = document.querySelector("#refillInput");
+      const refillSubmitBtn = document.querySelector("#refillSubmitBtn");
+      const refillPresetBtns = [...document.querySelectorAll("[data-refill]")];
+      const victoryModal = document.querySelector("#victoryModal");
+      const victoryRoundPrize = document.querySelector("#victoryRoundPrize");
+      const victoryBonusPrize = document.querySelector("#victoryBonusPrize");
+      const victoryTotalPrize = document.querySelector("#victoryTotalPrize");
+      const victoryCloseBtn = document.querySelector("#victoryCloseBtn");
       const multiLights = [...document.querySelectorAll(".multi-light")];
       const stageDots = [...document.querySelectorAll(".stage-dot")];
       const betButtons = [...document.querySelectorAll(".bet-btn")];
@@ -1287,6 +1513,14 @@
       let state = "idle"; // idle | rolling | locked | launching | settling
       let rollingTimer = null;
       let settleTimer = null;
+      let holdBetTimer = null;
+      let holdBetInterval = null;
+      let holdBetBtn = null;
+      let holdBetPointerId = null;
+      let holdBetTicks = 0;
+      let celebrationRaf = 0;
+      let celebrationTimer = null;
+      let celebrationParticles = [];
       let chargeStart = 0;
       let charge = 0;
       let dragStartY = 0;
@@ -1379,12 +1613,12 @@
 
       function updateUI() {
         walletDisplay.textContent = wallet.toLocaleString("zh-TW");
-        wagerDisplay.textContent = String(wager).padStart(2, "0");
+        wagerDisplay.textContent = String(wager).padStart(3, "0");
         stageDisplay.textContent = `${stage} / 5`;
         setLights();
-        const canAdd = state === "locked" && wager < 99 && wallet > 0;
+        const canAdd = state === "locked" && wager < MAX_WAGER && wallet > 0;
         betButtons.forEach(btn => btn.disabled = !canAdd);
-        const canStart = state === "idle" && wallet >= 1;
+        const canStart = state === "idle" && wallet >= 1 && !refillModal.classList.contains("open");
         const canStop = state === "rolling";
         actionBtn.disabled = !(canStart || canStop);
         actionBtn.classList.toggle("stopping", canStop);
@@ -1478,17 +1712,18 @@
       }
 
       function addBet(value) {
-        if (state !== "locked") return;
-        const capacity = 99 - wager;
+        if (state !== "locked") return false;
+        const capacity = MAX_WAGER - wager;
         const requested = value === "max" ? capacity : Number(value);
         const amount = Math.min(requested, capacity, wallet);
-        if (amount <= 0) return;
+        if (amount <= 0) return false;
         wager += amount;
         wallet -= amount;
         triggerHopperDrop();
-        tone(570, .045, "square", .024);
-        setStatus(`${multiplier}倍・已投${wager}顆，拉下或壓住右側拉桿發射`);
+        tone(560 + Math.min(280, wager * 1.4), .04, "square", .022);
+        setStatus(`${multiplier}倍・已投${wager}顆（上限${MAX_WAGER}），拉右側拉桿發射`);
         updateUI();
+        return true;
       }
 
       function handleActionClick() {
@@ -1499,6 +1734,48 @@
       function handleDiegeticInsert() {
         if (state === "idle") startRoll();
         else if (state === "locked") addBet(1);
+      }
+
+      function stopHoldBet() {
+        clearTimeout(holdBetTimer);
+        clearInterval(holdBetInterval);
+        holdBetTimer = null;
+        holdBetInterval = null;
+        if (holdBetBtn) {
+          if (holdBetPointerId !== null && holdBetBtn.hasPointerCapture?.(holdBetPointerId)) {
+            try { holdBetBtn.releasePointerCapture(holdBetPointerId); } catch (_) {}
+          }
+          holdBetBtn.classList.remove("pressing");
+          holdBetBtn = null;
+        }
+        holdBetPointerId = null;
+        holdBetTicks = 0;
+      }
+
+      function startHoldBet(btn, ev) {
+        if (ev.button !== undefined && ev.button !== 0) return;
+        stopHoldBet();
+        if (state === "idle") {
+          startRoll();
+          return;
+        }
+        if (state !== "locked") return;
+        holdBetBtn = btn;
+        holdBetPointerId = ev.pointerId ?? null;
+        if (holdBetPointerId !== null) btn.setPointerCapture?.(holdBetPointerId);
+        btn.classList.add("pressing");
+        addBet(1);
+        holdBetTimer = setTimeout(() => {
+          holdBetInterval = setInterval(() => {
+            if (state !== "locked" || wager >= MAX_WAGER || wallet <= 0) {
+              stopHoldBet();
+              return;
+            }
+            holdBetTicks++;
+            const step = holdBetTicks > 22 ? 10 : holdBetTicks > 12 ? 5 : holdBetTicks > 5 ? 2 : 1;
+            addBet(step);
+          }, 80);
+        }, 240);
       }
 
       function beginCharge(ev) {
@@ -1563,6 +1840,7 @@
       }
 
       function launch(power) {
+        stopHoldBet();
         state = "launching";
         gateAngle = 0;
         stallFrames = 0;
@@ -1752,6 +2030,174 @@
         }
       }
 
+      function startCelebration() {
+        stopCelebration();
+        const cw = window.innerWidth;
+        const ch = window.innerHeight;
+        const cdpr = Math.min(2, window.devicePixelRatio || 1);
+        celebrationCanvas.width = Math.round(cw * cdpr);
+        celebrationCanvas.height = Math.round(ch * cdpr);
+        celebrationCtx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+        celebrationCanvas.classList.add("active");
+
+        const colors = ["#ffd838", "#ff477e", "#38e8ff", "#59ee8d", "#ff8d29", "#ffffff"];
+        celebrationParticles = [];
+
+        // Initial golden & confetti firework bursts
+        const centers = [
+          [cw * .25, ch * .32],
+          [cw * .75, ch * .32],
+          [cw * .50, ch * .24],
+        ];
+        for (const [fx, fy] of centers) {
+          for (let i = 0; i < 36; i++) {
+            const ang = (i / 36) * Math.PI * 2 + Math.random() * .2;
+            const spd = 2.5 + Math.random() * 6.5;
+            celebrationParticles.push({
+              kind: "spark",
+              x: fx,
+              y: fy,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 1.5,
+              size: 3 + Math.random() * 4,
+              color: colors[i % colors.length],
+              life: 1,
+              decay: .012 + Math.random() * .01
+            });
+          }
+        }
+        // Raining confetti ribbons & gleaming steel marbles
+        for (let i = 0; i < 65; i++) {
+          const isMarble = i % 5 === 0;
+          celebrationParticles.push({
+            kind: isMarble ? "marble" : "confetti",
+            x: Math.random() * cw,
+            y: -20 - Math.random() * ch * .45,
+            vx: (Math.random() - .5) * 2.6,
+            vy: 2.8 + Math.random() * 4.2,
+            size: isMarble ? 7.5 : 6 + Math.random() * 5,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - .5) * .22,
+            color: colors[i % colors.length],
+            life: 1,
+            decay: .0045
+          });
+        }
+
+        const step = () => {
+          celebrationCtx.clearRect(0, 0, cw, ch);
+          let alive = false;
+          for (const pt of celebrationParticles) {
+            if (pt.life <= 0) continue;
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+            if (pt.kind === "spark") {
+              pt.vy += .14;
+              pt.vx *= .98;
+              pt.life -= pt.decay;
+              celebrationCtx.globalAlpha = Math.max(0, pt.life);
+              celebrationCtx.fillStyle = pt.color;
+              celebrationCtx.beginPath();
+              celebrationCtx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+              celebrationCtx.fill();
+            } else if (pt.kind === "marble") {
+              pt.vy += .16;
+              if (pt.y > ch + 20) pt.life = 0;
+              celebrationCtx.globalAlpha = Math.min(1, pt.life * 2);
+              const g = celebrationCtx.createRadialGradient(pt.x - 2, pt.y - 2, 1, pt.x, pt.y, pt.size);
+              g.addColorStop(0, "#ffffff");
+              g.addColorStop(.5, "#d8e6f5");
+              g.addColorStop(1, "#4e5e70");
+              celebrationCtx.fillStyle = g;
+              celebrationCtx.beginPath();
+              celebrationCtx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+              celebrationCtx.fill();
+            } else {
+              pt.vy += .04;
+              pt.vx += Math.sin(pt.y * .03) * .08;
+              pt.rot += pt.vrot;
+              if (pt.y > ch + 20) pt.life = 0;
+              celebrationCtx.save();
+              celebrationCtx.globalAlpha = Math.min(1, pt.life * 2);
+              celebrationCtx.translate(pt.x, pt.y);
+              celebrationCtx.rotate(pt.rot);
+              celebrationCtx.fillStyle = pt.color;
+              celebrationCtx.fillRect(-pt.size, -pt.size * .42, pt.size * 2, pt.size * .84);
+              celebrationCtx.restore();
+            }
+            if (pt.life > 0) alive = true;
+          }
+          celebrationCtx.globalAlpha = 1;
+          if (alive) {
+            celebrationRaf = requestAnimationFrame(step);
+          } else {
+            stopCelebration();
+          }
+        };
+        celebrationRaf = requestAnimationFrame(step);
+        celebrationTimer = setTimeout(stopCelebration, 4500);
+      }
+
+      function stopCelebration() {
+        cancelAnimationFrame(celebrationRaf);
+        celebrationRaf = 0;
+        clearTimeout(celebrationTimer);
+        celebrationTimer = null;
+        celebrationParticles = [];
+        celebrationCanvas.classList.remove("active");
+      }
+
+      function openRefillModal() {
+        refillModal.classList.add("open");
+        setStatus("彈珠用完了！請選擇要補充的彈珠數量");
+        updateUI();
+        setTimeout(() => refillInput.focus(), 80);
+      }
+
+      function applyRefill(amount) {
+        const count = Math.max(1, Math.min(9999, Math.floor(Number(amount) || 0)));
+        if (!count) return;
+        wallet += count;
+        refillModal.classList.remove("open");
+        triggerHopperDrop();
+        [523, 659, 784].forEach((f, i) => setTimeout(() => tone(f, .11, "sine", .045), i * 70));
+        setStatus(`已補充 ${count.toLocaleString("zh-TW")} 顆彈珠！投入1顆開始跑燈`);
+        showToast(`補珠 +${count}`);
+        updateUI();
+      }
+
+      function openVictoryModal(prize, bonus) {
+        victoryRoundPrize.textContent = `+${prize.toLocaleString("zh-TW")} 顆`;
+        victoryBonusPrize.textContent = `+${bonus.toLocaleString("zh-TW")} 顆`;
+        victoryTotalPrize.textContent = `+${(prize + bonus).toLocaleString("zh-TW")} 顆`;
+        victoryModal.classList.add("open");
+      }
+
+      function closeVictoryModal() {
+        victoryModal.classList.remove("open");
+        stopCelebration();
+        finishRound();
+      }
+
+      function finishRound() {
+        if (state !== "settling") return;
+        clearTimeout(settleTimer);
+        settleTimer = null;
+        ball = null;
+        wager = 0;
+        litLanes = [];
+        state = "idle";
+        if (wallet < 1) {
+          openRefillModal();
+        } else if (completed) {
+          setStatus("五關完成！再投1顆開始新一輪五關挑戰");
+        } else {
+          setStatus("再投入1顆，讓倍率燈開始跑");
+        }
+        updateUI();
+        draw();
+      }
+
       function settle(lane) {
         if (state !== "launching") return;
         state = "settling";
@@ -1765,13 +2211,19 @@
           if (stage >= 5) {
             stage = 5;
             completed = true;
-            bonus = 3;
+            bonus = 100 + prize;
             wallet += bonus;
           }
-          addTrayMarbles(Math.min(6, Math.max(2, Math.ceil((prize + bonus) / 8))));
-          setStatus(completed ? `過五關成功！本局${prize}顆＋過關獎勵${bonus}顆` : `中了第${lane + 1}洞！獲得${prize}顆，進入第${stage}關`);
-          showToast(completed ? `過五關！+${prize + bonus}` : `中獎 +${prize}`);
-          [523, 659, 784, ...(completed ? [1046] : [])].forEach((f, i) => setTimeout(() => tone(f, .17, "sine", .055), i * 95));
+          addTrayMarbles(Math.min(8, Math.max(2, Math.ceil((prize + bonus) / 10))));
+          setStatus(completed ? `恭喜過五關！本局${prize}顆＋過關獎勵${bonus}顆` : `中了第${lane + 1}洞！獲得${prize}顆，進入第${stage}關`);
+          if (completed) {
+            startCelebration();
+            openVictoryModal(prize, bonus);
+            [523, 659, 784, 1046, 784, 1046, 1319, 1568].forEach((f, i) => setTimeout(() => tone(f, .18, "sine", .06), i * 95));
+          } else {
+            showToast(`中獎 +${prize}`);
+            [523, 659, 784].forEach((f, i) => setTimeout(() => tone(f, .17, "sine", .055), i * 95));
+          }
         } else {
           stage = 0;
           completed = false;
@@ -1787,23 +2239,9 @@
         draw();
 
         clearTimeout(settleTimer);
-        settleTimer = setTimeout(() => {
-          settleTimer = null;
-          ball = null;
-          wager = 0;
-          litLanes = [];
-          state = "idle";
-          if (wallet < 1) {
-            wallet = 100;
-            setStatus("彈珠用完了，攤主送你100顆再挑戰！");
-          } else if (completed) {
-            setStatus("五關完成！再投1顆開始新一輪五關挑戰");
-          } else {
-            setStatus("再投入1顆，讓倍率燈開始跑");
-          }
-          updateUI();
-          draw();
-        }, 1250);
+        if (!completed) {
+          settleTimer = setTimeout(finishRound, 1250);
+        }
       }
 
       function renderHistory() {
@@ -1820,6 +2258,10 @@
       }
 
       function reset() {
+        stopHoldBet();
+        stopCelebration();
+        refillModal.classList.remove("open");
+        victoryModal.classList.remove("open");
         clearInterval(rollingTimer);
         rollingTimer = null;
         clearTimeout(settleTimer);
@@ -2445,9 +2887,24 @@
 
       // Event Wiring
       actionBtn.addEventListener("click", handleActionClick);
-      coinSlotBtn.addEventListener("click", handleDiegeticInsert);
-      hopperBtn.addEventListener("click", handleDiegeticInsert);
+      for (const btn of [coinSlotBtn, hopperBtn]) {
+        btn.addEventListener("pointerdown", ev => startHoldBet(btn, ev));
+        btn.addEventListener("lostpointercapture", stopHoldBet);
+        btn.addEventListener("click", ev => {
+          if (ev.detail === 0) handleDiegeticInsert();
+        });
+      }
+      window.addEventListener("pointerup", stopHoldBet);
+      window.addEventListener("pointercancel", stopHoldBet);
+      window.addEventListener("blur", stopHoldBet);
       betButtons.forEach(btn => btn.addEventListener("click", () => addBet(btn.dataset.add)));
+
+      refillPresetBtns.forEach(btn => btn.addEventListener("click", () => applyRefill(btn.dataset.refill)));
+      refillSubmitBtn.addEventListener("click", () => applyRefill(refillInput.value));
+      refillInput.addEventListener("keydown", ev => {
+        if (ev.key === "Enter") applyRefill(refillInput.value);
+      });
+      victoryCloseBtn.addEventListener("click", closeVictoryModal);
 
       plungerBtn.addEventListener("pointerdown", beginCharge);
       window.addEventListener("pointermove", moveCharge);
