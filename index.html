@@ -349,8 +349,10 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 4px;
+      padding: 2px 0 6px;
     }
     .multi-light {
+      --arc-y: 0px;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -364,8 +366,14 @@
       font-weight: 1000;
       background: rgba(24, 5, 22, .65);
       border: 1px solid #602a58;
+      transform: translateY(var(--arc-y));
       transition: .08s ease;
     }
+    .multi-light:nth-child(1),
+    .multi-light:nth-child(5) { --arc-y: -2px; }
+    .multi-light:nth-child(2),
+    .multi-light:nth-child(4) { --arc-y: 2px; }
+    .multi-light:nth-child(3) { --arc-y: 4px; }
     .multi-light::before {
       content: "";
       width: 14px;
@@ -377,17 +385,17 @@
       transition: .08s ease;
     }
     .multi-light.active {
-      color: #fff69e;
-      border-color: #ffd84d;
-      background: rgba(95, 16, 30, .92);
-      box-shadow: 0 0 10px rgba(255, 76, 48, .55);
-      transform: scale(1.04);
+      color: #fff3b5;
+      border-color: #ff6242;
+      background: rgba(118, 12, 24, .94);
+      box-shadow: 0 0 12px rgba(255, 42, 34, .65);
+      transform: translateY(var(--arc-y)) scale(1.05);
       z-index: 1;
     }
     .multi-light.active::before {
-      border-color: #fff8c4;
-      background: radial-gradient(circle at 42% 38%, #ffffff 0%, #fff078 32%, #ff3624 72%, #b80412 100%);
-      box-shadow: 0 0 10px #ff4736, 0 0 22px rgba(255, 68, 42, .95);
+      border-color: #ffe2b0;
+      background: radial-gradient(circle at 42% 38%, #ffffff 0%, #ffdf68 24%, #ff2626 66%, #94000d 100%);
+      box-shadow: 0 0 12px #ff2929, 0 0 24px rgba(255, 38, 34, .95);
     }
 
     .stage-bar {
@@ -447,6 +455,27 @@
     }
     .marble-hopper:hover { filter: brightness(1.04); }
     .marble-hopper:active, .marble-hopper.pressing { transform: translateY(2px) scale(.97); filter: brightness(1.1); }
+    .hopper-screw {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 32%, #ffffff 0%, #c6d0db 55%, #5d6875 100%);
+      border: .8px solid #6b4900;
+      box-shadow: 0 1px 1px rgba(0,0,0,.35);
+      pointer-events: none;
+    }
+    .hopper-screw::after {
+      content: "";
+      position: absolute;
+      inset: 2px 1px;
+      background: #4e5966;
+      transform: rotate(-28deg);
+    }
+    .hopper-screw.tl { top: 4px; left: 4px; }
+    .hopper-screw.tr { top: 4px; right: 4px; }
+    .hopper-screw.bl { bottom: 4px; left: 4px; }
+    .hopper-screw.br { bottom: 4px; right: 4px; }
     .hopper-cup {
       position: relative;
       width: 46px; height: 46px;
@@ -571,31 +600,39 @@
       border: 0;
       transition: transform .07s, box-shadow .07s, opacity .2s, filter .2s;
     }
-    /* White convex center button cap */
+    /* Glowing yellow-lime convex arcade cap inside dark collar (matches video) */
     .machine-btn::after {
       content: "";
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: radial-gradient(circle at 38% 30%, #ffffff 0%, #eef2f6 58%, #bdc6d1 100%);
+      background: radial-gradient(circle at 40% 32%, #fffff4 0%, #f1fa7a 42%, #c9e01e 78%, #8ea408 100%);
       box-shadow:
-        0 3px 0 rgba(0,0,0,.28),
-        inset 0 2px 3px #fff;
+        0 3px 0 rgba(0,0,0,.46),
+        inset 0 2px 3px rgba(255,255,255,.92),
+        0 0 11px rgba(220, 246, 58, .72);
       transition: transform .07s, box-shadow .07s;
     }
     #actionBtn {
-      background: radial-gradient(circle at 50% 35%, #ff6378, #df142e 68%, #8f0618 100%);
-      border: 2px solid #ff9aa8;
+      background: radial-gradient(circle at 46% 32%, #484c54, #1c1e24 68%, #07080b 100%);
+      border: 2px solid #5a606b;
       box-shadow:
-        0 4px 0 #700412,
-        0 7px 12px rgba(95, 5, 20, .38);
+        0 4px 0 #090a0d,
+        0 7px 12px rgba(45, 22, 0, .42);
     }
     #actionBtn.stopping {
       box-shadow:
-        0 4px 0 #700412,
-        0 0 16px rgba(255, 78, 98, .9),
-        0 7px 12px rgba(95, 5, 20, .42);
+        0 4px 0 #090a0d,
+        0 0 18px rgba(225, 248, 60, .92),
+        0 7px 12px rgba(45, 22, 0, .42);
       animation: stop-pulse .55s ease-in-out infinite;
+    }
+    #actionBtn.stopping::after {
+      background: radial-gradient(circle at 40% 34%, #ffffff 0%, #faff9e 46%, #d9f22b 82%, #a6bd0e 100%);
+      box-shadow:
+        0 3px 0 rgba(0,0,0,.46),
+        inset 0 2px 4px #ffffff,
+        0 0 16px rgba(235, 255, 92, .95);
     }
     @keyframes stop-pulse {
       0%, 100% { transform: scale(1); }
@@ -611,10 +648,30 @@
       filter: saturate(.35);
     }
 
-    /* Center Chrome Cylinder Keyhole Lock (like real cabinets!) */
+    /* Center Chrome Cylinder Keyhole Lock + mini yellow warning decal above */
     .center-lock-wrap {
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .warning-decal {
+      padding: 1.5px 5px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #fff56b, #ffd51e);
+      border: 1px solid #3a2400;
+      box-shadow: 0 1px 2px rgba(0,0,0,.22);
+      font-size: .5rem;
+      line-height: 1.15;
+      font-weight: 900;
+      color: #201200;
+      letter-spacing: .02em;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .warning-decal strong {
+      color: #c80018;
+      margin-right: 2px;
     }
     .keyhole {
       width: 34px; height: 34px;
@@ -674,6 +731,34 @@
       border-radius: inherit;
       background: linear-gradient(90deg, #3ce882, #ffe138 58%, #ff3342 100%);
       box-shadow: 0 0 8px rgba(255, 225, 56, .8);
+    }
+    .spec-sticker {
+      margin-top: 2px;
+      padding: 2px 6px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #ffffff, #edf2f7);
+      border: 1px solid rgba(55, 65, 81, .45);
+      box-shadow: 0 1px 2px rgba(0,0,0,.22);
+      color: #222b38;
+      font-size: .48rem;
+      line-height: 1.2;
+      font-weight: 800;
+      text-align: center;
+      transform: rotate(-1.4deg);
+      user-select: none;
+    }
+    .spec-sticker span {
+      display: block;
+      border-bottom: 1px solid rgba(55, 65, 81, .28);
+      padding-bottom: 1px;
+      margin-bottom: 1px;
+      color: #163b7a;
+    }
+    .spec-sticker small {
+      display: block;
+      font-size: .44rem;
+      color: #4b5563;
+      letter-spacing: .04em;
     }
 
     /* Horizontal Rainbow Front Lip + Vertical Front Apron Face with Hinges & Payout Slot */
@@ -1235,6 +1320,10 @@
                 </div>
 
                 <button class="marble-hopper" id="hopperBtn" type="button" title="點擊投1顆／定倍後長按連投">
+                  <span class="hopper-screw tl" aria-hidden="true"></span>
+                  <span class="hopper-screw tr" aria-hidden="true"></span>
+                  <span class="hopper-screw bl" aria-hidden="true"></span>
+                  <span class="hopper-screw br" aria-hidden="true"></span>
                   <div class="hopper-cup" aria-hidden="true">
                     <div class="hopper-hole"></div>
                     <div class="hopper-ball" id="hopperBall"></div>
@@ -1252,7 +1341,7 @@
               <div class="status-line" id="statusLine" role="status">先投入1顆，讓倍率燈開始跑</div>
             </div>
 
-            <!-- 下方亮黃色清潔前蓋板：左下單一圓形街機按鈕 + 中央金屬鎖頭 -->
+            <!-- 下方亮黃色清潔前蓋板：左下單一黃綠色發光街機按鈕 + 中央警示貼與鎖頭 + 右側檢驗貼紙 -->
             <div class="control-deck">
               <div class="apron-row">
                 <div class="arcade-buttons">
@@ -1263,12 +1352,17 @@
                 </div>
 
                 <div class="center-lock-wrap" aria-hidden="true">
+                  <div class="warning-decal"><strong>注意</strong>請投幣・勿拍打搖晃</div>
                   <div class="keyhole"><div class="keyhole-inner"></div></div>
                 </div>
 
                 <div class="plunger-zone">
                   <div class="plunger-caption">拉桿力道</div>
                   <div class="charge-track"><div class="charge-fill" id="chargeFill"></div></div>
+                  <div class="spec-sticker" aria-hidden="true">
+                    <span>夜市遊樂機台檢驗</span>
+                    <small>B.B.0825 · DC12V</small>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1459,10 +1553,57 @@
       const CY = 155;
       const RX = 272;
       const RY = 125;
-      const CHUTE_TOP = 542;
-      const CHUTE_BOTTOM = 674;
+      const CHUTE_TOP = 534;
+      const CHUTE_BOTTOM = 656;
       const LAUNCH_X = 555.5;
-      const LAUNCH_Y = 626;
+      const LAUNCH_Y = 622;
+
+      // Precompute 36 evenly spaced points along the inner acrylic arch channel for the LED strip
+      const ARCH_LED_POINTS = (() => {
+        const pts = [];
+        const sideLen = 115;
+        const leftX = PLAY_LEFT + 3;
+        const rightX = RAIL_RIGHT - 3;
+        const archRx = RX - 3;
+        const archRy = RY - 3;
+        const archSamples = 64;
+        const arc = [{ x: leftX, y: CY + sideLen, len: 0 }];
+        for (let i = sideLen - 15; i >= 0; i -= 15) {
+          const prev = arc[arc.length - 1];
+          const nx = leftX;
+          const ny = CY + i;
+          arc.push({ x: nx, y: ny, len: prev.len + Math.hypot(nx - prev.x, ny - prev.y) });
+        }
+        for (let i = 1; i <= archSamples; i++) {
+          const ang = Math.PI * (1 - i / archSamples);
+          const nx = CX + Math.cos(ang) * archRx;
+          const ny = CY - Math.sin(ang) * archRy;
+          const prev = arc[arc.length - 1];
+          arc.push({ x: nx, y: ny, len: prev.len + Math.hypot(nx - prev.x, ny - prev.y) });
+        }
+        for (let i = 15; i <= sideLen; i += 15) {
+          const prev = arc[arc.length - 1];
+          const nx = rightX;
+          const ny = CY + i;
+          arc.push({ x: nx, y: ny, len: prev.len + Math.hypot(nx - prev.x, ny - prev.y) });
+        }
+        const total = arc[arc.length - 1].len;
+        const count = 36;
+        let idx = 0;
+        for (let k = 0; k < count; k++) {
+          const target = (k / (count - 1)) * total;
+          while (idx < arc.length - 2 && arc[idx + 1].len < target) idx++;
+          const a = arc[idx];
+          const b = arc[idx + 1];
+          const span = Math.max(1e-4, b.len - a.len);
+          const u = (target - a.len) / span;
+          pts.push({
+            x: a.x + (b.x - a.x) * u,
+            y: a.y + (b.y - a.y) * u
+          });
+        }
+        return pts;
+      })();
 
       const canvas = document.querySelector("#gameCanvas");
       const ctx = canvas.getContext("2d");
@@ -1511,7 +1652,10 @@
       let stage = 0;
       let completed = false;
       let state = "idle"; // idle | rolling | locked | launching | settling
+      let lastOutcome = "idle"; // idle | win | lose
       let rollingTimer = null;
+      let ambientTimer = null;
+      const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches || false;
       let settleTimer = null;
       let holdBetTimer = null;
       let holdBetInterval = null;
@@ -1540,11 +1684,11 @@
       const history = [];
       const trayMarbles = [];
 
-      // Pin layout with guaranteed >= 24px clearance from all walls & neighboring pins (no ball pinching):
-      // 9 curved arch orange-red pins + 5 upper deflectors + 53 slender steel nails + 11 chute tips
+      // Authentic sparser pin layout with guaranteed >= 24px clearance from all walls & neighboring pins:
+      // 8 curved arch red pins + 4 upper red pins + 35 slender steel nails + 11 chute tips
       const pegs = [];
-      for (let k = 0; k < 9; k++) {
-        const t = 0.22 + (k / 8) * 0.64;
+      for (let k = 0; k < 8; k++) {
+        const t = 0.22 + (k / 7) * 0.64;
         const ang = Math.PI * t;
         pegs.push({
           x: Math.round((CX + Math.cos(ang) * (RX - 44)) * 10) / 10,
@@ -1554,15 +1698,18 @@
           hitFlash: 0
         });
       }
-      for (const [x, y] of [[120, 184], [202, 176], [288, 174], [372, 176], [452, 188]]) {
+      for (const [x, y] of [[132, 188], [222, 178], [318, 178], [416, 186]]) {
         pegs.push({ x, y, r: 4.6, kind: "red", hitFlash: 0 });
       }
-      for (const [rowIdx, y] of [244, 302, 360, 418, 476].entries()) {
-        const startX = rowIdx % 2 === 0 ? 60 : 82;
-        const endX = rowIdx % 2 === 0 ? 500 : 478;
-        for (let x = startX; x <= endX; x += 44) {
+      for (const [rowIdx, y] of [256, 336, 424].entries()) {
+        const startX = rowIdx % 2 === 0 ? 64 : 86;
+        const endX = rowIdx % 2 === 0 ? 496 : 474;
+        for (let x = startX; x <= endX; x += 48) {
           pegs.push({ x, y, r: 3.2, kind: "steel", hitFlash: 0 });
         }
+      }
+      for (const x of [72, 154, 238, 322, 406, 488]) {
+        pegs.push({ x, y: 486, r: 3.2, kind: "steel", hitFlash: 0 });
       }
       for (let i = 1; i < LANES; i++) {
         pegs.push({ x: LANES_LEFT + i * LANE_W, y: CHUTE_TOP - 6, r: 3.6, kind: "cap", hitFlash: 0 });
@@ -1688,17 +1835,33 @@
         tone(330 + multiplier * 24, .035, "square", .016);
       }
 
+      function scheduleAmbientLeds() {
+        clearTimeout(ambientTimer);
+        ambientTimer = null;
+        if (reduceMotion || document.hidden || state === "launching") return;
+        const delay = state === "rolling" ? 72 : state === "settling" && lastOutcome === "win" ? 85 : 115;
+        ambientTimer = setTimeout(() => {
+          ambientTimer = null;
+          if (!document.hidden && state !== "launching") {
+            draw();
+            scheduleAmbientLeds();
+          }
+        }, delay);
+      }
+
       function startRoll() {
         if (state !== "idle" || wallet < 1) return;
         if (completed) { stage = 0; completed = false; }
         wallet -= 1;
         wager = 1;
+        lastOutcome = "idle";
         state = "rolling";
         triggerHopperDrop();
         setStatus("倍率和紅燈正在跑，按「停燈」決定本局");
         rollTick();
         rollingTimer = setInterval(rollTick, 105);
         updateUI();
+        scheduleAmbientLeds();
       }
 
       function stopRoll() {
@@ -1842,6 +2005,8 @@
 
       function launch(power) {
         stopHoldBet();
+        clearTimeout(ambientTimer);
+        ambientTimer = null;
         state = "launching";
         gateAngle = 0;
         stallFrames = 0;
@@ -1851,7 +2016,7 @@
           x: LAUNCH_X,
           y: LAUNCH_Y,
           vx: (Math.random() - .5) * .45,
-          vy: -(35.2 + power * 6.0),
+          vy: -(40.2 + power * 6.8),
           r: 9,
           clearedGate: false,
           trail: []
@@ -1869,7 +2034,7 @@
         lastTime = now;
 
         if (state === "launching") {
-          const SUB = 8;
+          const SUB = 10;
           for (let s = 0; s < SUB; s++) stepBall(dt / SUB);
 
           // Frame-rate-independent anti-stall & anti-oscillation checks
@@ -1879,15 +2044,15 @@
               noDropFrames = 0;
             } else {
               noDropFrames += dt;
-              if (noDropFrames > 55) {
+              if (noDropFrames > 48) {
                 ball.vx += (ball.x < 280 ? 2.0 : -2.0);
                 ball.vy = Math.max(ball.vy, 2.0);
-                noDropFrames = 25;
+                noDropFrames = 22;
               }
             }
             if (Math.abs(ball.vx) + Math.abs(ball.vy) < .35) {
               stallFrames += dt;
-              if (stallFrames > 12) {
+              if (stallFrames > 10) {
                 ball.vx += (ball.x < 280 ? 1.8 : -1.8);
                 ball.vy += 1.2;
                 stallFrames = 0;
@@ -1916,13 +2081,15 @@
         draw();
         if (state === "launching" || anyEffect) {
           animationRaf = requestAnimationFrame(animate);
+        } else {
+          scheduleAmbientLeds();
         }
       }
 
       function stepBall(dt) {
         if (!ball || state !== "launching") return;
 
-        ball.vy += 1.12 * dt;
+        ball.vy += 1.45 * dt;
         ball.x += ball.vx * dt;
         ball.y += ball.vy * dt;
 
@@ -2006,7 +2173,7 @@
 
         // Fallback safety if weak shot ever dropped back inside launch lane
         if (!ball.clearedGate && ball.y > 635 && ball.vy > 0) {
-          ball.vy = -35.4;
+          ball.vy = -40.4;
         }
 
         // Guide inside 12 orange-yellow chutes
@@ -2187,6 +2354,7 @@
         ball = null;
         wager = 0;
         litLanes = [];
+        lastOutcome = "idle";
         state = "idle";
         if (wallet < 1) {
           openRefillModal();
@@ -2197,12 +2365,14 @@
         }
         updateUI();
         draw();
+        scheduleAmbientLeds();
       }
 
       function settle(lane) {
         if (state !== "launching") return;
         state = "settling";
         const won = litLanes.includes(lane);
+        lastOutcome = won ? "win" : "lose";
         let prize = 0;
         let bonus = 0;
         if (won) {
@@ -2238,6 +2408,7 @@
         renderHistory();
         updateUI();
         draw();
+        scheduleAmbientLeds();
 
         clearTimeout(settleTimer);
         if (!completed) {
@@ -2267,6 +2438,8 @@
         rollingTimer = null;
         clearTimeout(settleTimer);
         settleTimer = null;
+        clearTimeout(ambientTimer);
+        ambientTimer = null;
         cancelAnimationFrame(animationRaf);
         cancelAnimationFrame(chargeRaf);
         wallet = 300;
@@ -2275,6 +2448,7 @@
         litLanes = [];
         stage = 0;
         completed = false;
+        lastOutcome = "idle";
         state = "idle";
         ball = null;
         gateAngle = 0;
@@ -2307,73 +2481,121 @@
       }
 
       /* === Authentic Night-Market Playfield Illustration (cached to offscreen canvas) === */
-      function drawChibiMascot(g, x, y, scale, bodyColor, hatColor, style) {
+      function drawArcadeHero(g, cfg) {
+        const { x, y, scale, shirt, trim, helmet, skin = "#ffe2c4", prop, dir = 1 } = cfg;
         g.save();
         g.translate(x, y);
         g.scale(scale, scale);
 
-        // Soft drop shadow
-        g.fillStyle = "rgba(40, 10, 60, .18)";
-        g.beginPath(); g.ellipse(0, 32, 20, 6, 0, 0, Math.PI * 2); g.fill();
+        // Ground shadow
+        g.fillStyle = "rgba(48, 12, 56, .22)";
+        g.beginPath(); g.ellipse(0, 38, 22, 6, 0, 0, Math.PI * 2); g.fill();
 
-        // Little feet & body
-        g.fillStyle = bodyColor;
-        g.strokeStyle = "#3a1647";
+        g.strokeStyle = "#2b1233";
         g.lineWidth = 2.6;
-        g.beginPath(); g.roundRect(-15, 6, 30, 22, 11); g.fill(); g.stroke();
+        g.lineJoin = "round";
+        g.lineCap = "round";
 
-        // Belly star/badge
-        g.fillStyle = "#fff6b0";
-        g.beginPath(); g.arc(0, 17, 6.5, 0, Math.PI * 2); g.fill();
+        // Dynamic retro sneakers & legs
+        g.fillStyle = trim;
+        g.beginPath(); g.roundRect(-12, 22, 10, 14, 4); g.fill(); g.stroke();
+        g.beginPath(); g.roundRect(2, 22, 10, 14, 4); g.fill(); g.stroke();
+        g.fillStyle = "#ffffff";
+        g.beginPath(); g.ellipse(-8, 36, 7, 4, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.beginPath(); g.ellipse(8, 36, 7, 4, 0, 0, Math.PI * 2); g.fill(); g.stroke();
 
-        // Waving arms
-        g.fillStyle = "#fff9ec";
-        g.beginPath(); g.arc(-18, 12, 5.5, 0, Math.PI * 2); g.fill(); g.stroke();
-        g.beginPath(); g.arc(18, 8, 5.5, 0, Math.PI * 2); g.fill(); g.stroke();
+        // Hero jersey / suit torso
+        g.fillStyle = shirt;
+        g.beginPath(); g.roundRect(-16, 0, 32, 25, 9); g.fill(); g.stroke();
+        g.fillStyle = trim;
+        g.fillRect(-15, 11, 30, 5);
+        g.fillStyle = "#fff58c";
+        g.beginPath(); g.arc(0, 7, 5, 0, Math.PI * 2); g.fill();
 
-        // Round head
-        g.fillStyle = "#fff4df";
-        g.beginPath(); g.arc(0, -10, 19, 0, Math.PI * 2); g.fill(); g.stroke();
+        // Raised action arms + arcade sports prop
+        g.fillStyle = skin;
+        g.beginPath(); g.arc(-20, 10, 6, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.beginPath(); g.arc(20 * dir, 4, 6, 0, Math.PI * 2); g.fill(); g.stroke();
+        if (prop === "bat") {
+          g.save();
+          g.translate(21 * dir, 0);
+          g.rotate(-0.45 * dir);
+          g.fillStyle = "#d97a26";
+          g.beginPath(); g.roundRect(-3.5, -24, 7, 26, 3.5); g.fill(); g.stroke();
+          g.restore();
+        } else if (prop === "ball") {
+          g.fillStyle = "#ff8a1f";
+          g.beginPath(); g.arc(24 * dir, 14, 10, 0, Math.PI * 2); g.fill(); g.stroke();
+          g.strokeStyle = "#5c2600";
+          g.lineWidth = 1.4;
+          g.beginPath(); g.arc(24 * dir, 14, 6, 0.2, 2.4); g.stroke();
+          g.strokeStyle = "#2b1233";
+          g.lineWidth = 2.6;
+        } else if (prop === "racket") {
+          g.save();
+          g.translate(-22, 0);
+          g.rotate(-0.35);
+          g.fillStyle = "#38d9a9";
+          g.beginPath(); g.ellipse(0, -14, 9, 12, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+          g.strokeStyle = "#ffffff";
+          g.lineWidth = 1;
+          g.beginPath(); g.moveTo(-5, -14); g.lineTo(5, -14); g.moveTo(0, -22); g.lineTo(0, -6); g.stroke();
+          g.restore();
+          g.strokeStyle = "#2b1233";
+          g.lineWidth = 2.6;
+        } else if (prop === "hammer") {
+          g.save();
+          g.translate(22, -4);
+          g.rotate(0.32);
+          g.fillStyle = "#c86d1f";
+          g.fillRect(-3, -18, 6, 24); g.strokeRect(-3, -18, 6, 24);
+          g.fillStyle = "#ff4040";
+          g.beginPath(); g.roundRect(-12, -26, 24, 13, 4); g.fill(); g.stroke();
+          g.restore();
+        }
 
-        // Cap / helmet / crown
-        g.fillStyle = hatColor;
-        if (style === "crown") {
+        // Expressive anime-chibi head
+        g.fillStyle = skin;
+        g.beginPath(); g.arc(0, -16, 18.5, 0, Math.PI * 2); g.fill(); g.stroke();
+
+        // Cap / Spiky hair / Ranger visor
+        if (helmet === "cap") {
+          g.fillStyle = trim;
+          g.beginPath(); g.arc(0, -20, 18.8, Math.PI * 1.02, Math.PI * 1.98); g.closePath(); g.fill(); g.stroke();
+          g.fillStyle = "#ffffff";
+          g.beginPath(); g.roundRect(2, -22, 20, 5, 2.5); g.fill(); g.stroke();
+        } else if (helmet === "spiky") {
+          g.fillStyle = trim;
           g.beginPath();
-          g.moveTo(-16, -21);
-          g.lineTo(-12, -35);
-          g.lineTo(-4, -26);
-          g.lineTo(0, -39);
-          g.lineTo(4, -26);
-          g.lineTo(12, -35);
-          g.lineTo(16, -21);
+          g.moveTo(-19, -18);
+          g.lineTo(-22, -31); g.lineTo(-10, -28); g.lineTo(-4, -40);
+          g.lineTo(4, -29); g.lineTo(13, -38); g.lineTo(18, -26); g.lineTo(20, -18);
           g.closePath();
           g.fill(); g.stroke();
         } else {
-          g.beginPath();
-          g.arc(0, -14, 19.5, Math.PI * 1.05, Math.PI * 1.95);
-          g.closePath();
-          g.fill(); g.stroke();
-          // Pom-pom
-          g.fillStyle = "#ffe952";
-          g.beginPath(); g.arc(0, -35, 5, 0, Math.PI * 2); g.fill(); g.stroke();
+          // Ribbon headband + pigtails
+          g.fillStyle = trim;
+          g.beginPath(); g.roundRect(-18, -26, 36, 7, 3); g.fill(); g.stroke();
+          g.fillStyle = shirt;
+          g.beginPath(); g.arc(-20, -14, 6, 0, Math.PI * 2); g.fill(); g.stroke();
+          g.beginPath(); g.arc(20, -14, 6, 0, Math.PI * 2); g.fill(); g.stroke();
         }
 
-        // Cute eyes & rosy cheeks
-        g.fillStyle = "#2b1236";
-        g.beginPath(); g.ellipse(-6.5, -10, 2.3, 3.2, 0, 0, Math.PI * 2); g.fill();
-        g.beginPath(); g.ellipse(6.5, -10, 2.3, 3.2, 0, 0, Math.PI * 2); g.fill();
-        g.fillStyle = "#fff";
-        g.beginPath(); g.arc(-7.3, -11.3, 1, 0, Math.PI * 2); g.fill();
-        g.beginPath(); g.arc(5.7, -11.3, 1, 0, Math.PI * 2); g.fill();
+        // Bold arcade eyes & energetic grin
+        g.fillStyle = "#ffffff";
+        g.beginPath(); g.ellipse(-6.5, -15, 4.2, 5.2, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.beginPath(); g.ellipse(6.5, -15, 4.2, 5.2, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = "#1b1429";
+        g.beginPath(); g.arc(-6, -14.5, 2.4, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(7, -14.5, 2.4, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#ffffff";
+        g.beginPath(); g.arc(-7, -16, 1, 0, Math.PI * 2); g.arc(6, -16, 1, 0, Math.PI * 2); g.fill();
 
-        g.fillStyle = "rgba(255, 110, 150, .55)";
-        g.beginPath(); g.ellipse(-11.5, -6, 3.5, 2.2, 0, 0, Math.PI * 2); g.fill();
-        g.beginPath(); g.ellipse(11.5, -6, 3.5, 2.2, 0, 0, Math.PI * 2); g.fill();
-
-        // Cheerful smile
-        g.strokeStyle = "#3a1647";
-        g.lineWidth = 2;
-        g.beginPath(); g.arc(0, -6.5, 4.5, .15 * Math.PI, .85 * Math.PI); g.stroke();
+        g.fillStyle = "#ff5b79";
+        g.beginPath(); g.arc(0, -6.5, 4.6, 0, Math.PI); g.closePath(); g.fill();
+        g.strokeStyle = "#2b1233";
+        g.lineWidth = 1.8;
+        g.stroke();
 
         g.restore();
       }
@@ -2381,8 +2603,8 @@
       function paintStaticBackground(g) {
         g.clearRect(0, 0, W, H);
 
-        // Dark outer backing behind the yellow arch frame
-        g.fillStyle = "#f4b900";
+        // Molded outer yellow cabinet surround & recessed acrylic walls
+        g.fillStyle = "#efb400";
         g.fillRect(0, 0, W, H);
 
         // Clip inside the arch + playfield interior
@@ -2395,108 +2617,91 @@
         g.closePath();
         g.clip();
 
-        // 1. Upper sunny carnival sky
-        const sky = g.createLinearGradient(0, 25, 0, 495);
-        sky.addColorStop(0, "#3db6ff");
-        sky.addColorStop(.52, "#9be5ff");
-        sky.addColorStop(.86, "#fff5cc");
-        sky.addColorStop(1, "#ffd0e8");
-        g.fillStyle = sky;
-        g.fillRect(0, 0, W, 505);
+        // 1. Vibrant Taiwanese Retro-Arcade Graphic Silkscreen (Golden-Cyan burst + Sunny Comic Heroes)
+        const baseGrad = g.createLinearGradient(0, 24, 0, 520);
+        baseGrad.addColorStop(0, "#24a8f8");
+        baseGrad.addColorStop(.32, "#6ee2ff");
+        baseGrad.addColorStop(.58, "#fff47a");
+        baseGrad.addColorStop(1, "#ffd22e");
+        g.fillStyle = baseGrad;
+        g.fillRect(0, 0, W, 535);
 
-        // Soft cartoon clouds
-        g.fillStyle = "rgba(255, 255, 255, .82)";
-        const clouds = [[110, 125, 28], [138, 120, 34], [168, 126, 24], [435, 112, 26], [464, 108, 32], [492, 116, 22]];
-        for (const [cx, cy, cr] of clouds) {
-          g.beginPath(); g.arc(cx, cy, cr, 0, Math.PI * 2); g.fill();
-        }
-
-        // Whimsical night-market / carnival castle backdrop
+        // Retro radial burst centered behind the hero characters
         g.save();
-        g.fillStyle = "#b799ff";
-        g.fillRect(195, 250, 170, 210);
-        g.fillStyle = "#d3bfff";
-        g.fillRect(236, 200, 88, 250);
-        // Side turrets
-        g.fillStyle = "#98c6ff";
-        g.fillRect(160, 290, 46, 175);
-        g.fillRect(354, 290, 46, 175);
-        // Cone roofs
-        const roofs = [
-          [236, 200, 88, 68, "#ff689d"],
-          [160, 290, 46, 46, "#ffd238"],
-          [354, 290, 46, 46, "#ffd238"],
-        ];
-        for (const [rx, ry, rw, rh, col] of roofs) {
-          g.fillStyle = col;
+        const burstX = 280;
+        const burstY = 305;
+        const burstRays = 28;
+        for (let i = 0; i < burstRays; i++) {
+          const a1 = (i / burstRays) * Math.PI * 2;
+          const a2 = ((i + .5) / burstRays) * Math.PI * 2;
+          g.fillStyle = i % 2 === 0 ? "rgba(255, 255, 255, .36)" : "rgba(255, 194, 42, .22)";
           g.beginPath();
-          g.moveTo(rx - 5, ry);
-          g.lineTo(rx + rw / 2, ry - rh);
-          g.lineTo(rx + rw + 5, ry);
+          g.moveTo(burstX, burstY);
+          g.lineTo(burstX + Math.cos(a1) * 460, burstY + Math.sin(a1) * 460);
+          g.lineTo(burstX + Math.cos(a2) * 460, burstY + Math.sin(a2) * 460);
           g.closePath();
           g.fill();
-          g.strokeStyle = "rgba(75, 24, 98, .28)";
-          g.lineWidth = 2;
-          g.stroke();
         }
-        // Castle gate arch
-        g.fillStyle = "#7b43b8";
-        g.beginPath(); g.roundRect(262, 370, 36, 80, [18, 18, 0, 0]); g.fill();
         g.restore();
 
-        // Festive floating balloons & bubbles
-        const balloons = [
-          [82, 182, 14, "#ff5c8d"], [484, 175, 14, "#40d9c8"],
-          [122, 232, 11, "#ffe047"], [446, 224, 12, "#ff973b"],
+        // Decorative comic stars & glossy marble orbs printed on playfield art
+        const decors = [
+          [94, 152, 13, "#ff5c8d"], [472, 148, 12, "#ffae22"],
+          [498, 228, 10, "#42e2a0"], [76, 256, 11, "#fff15c"]
         ];
-        for (const [bx, by, br, bc] of balloons) {
-          g.strokeStyle = "rgba(90, 45, 120, .35)";
-          g.lineWidth = 1.4;
-          g.beginPath(); g.moveTo(bx, by + br); g.lineTo(bx + 2, by + br + 24); g.stroke();
-          g.fillStyle = bc;
-          g.beginPath(); g.arc(bx, by, br, 0, Math.PI * 2); g.fill();
-          g.fillStyle = "rgba(255,255,255,.58)";
-          g.beginPath(); g.arc(bx - br * .35, by - br * .35, br * .28, 0, Math.PI * 2); g.fill();
+        for (const [dx, dy, dr, dc] of decors) {
+          g.fillStyle = dc;
+          g.beginPath(); g.arc(dx, dy, dr, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "rgba(255,255,255,.55)";
+          g.beginPath(); g.arc(dx - dr * .35, dy - dr * .35, dr * .3, 0, Math.PI * 2); g.fill();
         }
 
-        // Festive triangle bunting pennants curving beneath the arch
-        const flagColors = ["#ff3d68", "#ffd82e", "#35d47b", "#38b6ff", "#ff8c2b", "#b65cff"];
-        for (let i = 0; i < 15; i++) {
-          const t = (i + .5) / 15;
-          const fx = 62 + t * 438;
-          const fy = 112 - Math.sin(t * Math.PI) * 32;
-          g.fillStyle = flagColors[i % flagColors.length];
-          g.beginPath();
-          g.moveTo(fx - 12, fy);
-          g.lineTo(fx + 12, fy);
-          g.lineTo(fx, fy + 22);
-          g.closePath();
-          g.fill();
-        }
-
-        // Board Center Title Ribbon ("B.B. NIGHT")
+        // Bold Retro Silkscreen Title Banner ("彈珠戰警 · B.B. NIGHT") under top arch
         g.save();
-        g.font = "900 22px system-ui, sans-serif";
         g.textAlign = "center";
-        g.lineWidth = 5;
+        g.font = "900 28px 'PingFang TC', 'Noto Sans TC', system-ui, sans-serif";
+        g.lineWidth = 7;
+        g.strokeStyle = "#1b2870";
+        g.strokeText("彈珠戰警", 280, 96);
+        g.lineWidth = 3.5;
+        g.strokeStyle = "#fff9b5";
+        g.strokeText("彈珠戰警", 280, 96);
+        const titleFill = g.createLinearGradient(0, 68, 0, 102);
+        titleFill.addColorStop(0, "#ffe836");
+        titleFill.addColorStop(.55, "#ff781f");
+        titleFill.addColorStop(1, "#e6173e");
+        g.fillStyle = titleFill;
+        g.fillText("彈珠戰警", 280, 96);
+
+        g.font = "900 13px system-ui, sans-serif";
+        g.lineWidth = 3.5;
         g.strokeStyle = "#fff7c8";
-        g.strokeText("B.B. NIGHT", 280, 96);
-        g.fillStyle = "#e3246b";
-        g.fillText("B.B. NIGHT", 280, 96);
+        g.strokeText("B.B. NIGHT SPECIAL", 280, 118);
+        g.fillStyle = "#d41759";
+        g.fillText("B.B. NIGHT SPECIAL", 280, 118);
         g.restore();
 
-        // 2. Iconic Pink & White Radial Sunburst at bottom half (matching photo!)
+        // Retro Night-Market Arcade Heroes across upper/mid playfield (visible between sparse nails!)
+        drawArcadeHero(g, { x: 118, y: 314, scale: .96, shirt: "#ff5c7c", trim: "#ffbe26", helmet: "ribbon", skin: "#ffe2c4", prop: "racket", dir: -1 });
+        drawArcadeHero(g, { x: 280, y: 294, scale: 1.06, shirt: "#ffffff", trim: "#1e7eff", helmet: "cap", skin: "#ffe2c4", prop: "bat", dir: 1 });
+        drawArcadeHero(g, { x: 438, y: 318, scale: .96, shirt: "#2c82ff", trim: "#ff2e3d", helmet: "spiky", skin: "#ffe2c4", prop: "hammer", dir: 1 });
+
+        // Foreground comic chibis right above the chute comb
+        drawArcadeHero(g, { x: 184, y: 466, scale: .74, shirt: "#ffe22e", trim: "#e6243d", helmet: "cap", skin: "#ffe2c4", prop: "ball", dir: 1 });
+        drawArcadeHero(g, { x: 368, y: 466, scale: .74, shirt: "#35d68a", trim: "#9c40ff", helmet: "spiky", skin: "#ffe2c4", prop: "ball", dir: -1 });
+
+        // 2. Iconic Magenta-Pink & Cream Sunburst Behind the 12 Chutes
         g.save();
         g.beginPath();
-        g.rect(0, 470, W, H - 470);
+        g.rect(0, 488, W, H - 488);
         g.clip();
         const sunX = 280;
-        const sunY = 635;
+        const sunY = 618;
         const rays = 24;
         for (let i = 0; i < rays; i++) {
           const a1 = (i / rays) * Math.PI * 2;
           const a2 = ((i + 1) / rays) * Math.PI * 2;
-          g.fillStyle = i % 2 === 0 ? "#ff529f" : "#ffe6f2";
+          g.fillStyle = i % 2 === 0 ? "#ff4c97" : "#fff1f8";
           g.beginPath();
           g.moveTo(sunX, sunY);
           g.lineTo(sunX + Math.cos(a1) * 520, sunY + Math.sin(a1) * 520);
@@ -2504,26 +2709,17 @@
           g.closePath();
           g.fill();
         }
-        // Soft warm white radial glow at chute center
-        const centerGlow = g.createRadialGradient(sunX, 610, 10, sunX, 610, 260);
-        centerGlow.addColorStop(0, "rgba(255,255,255,.32)");
+        const centerGlow = g.createRadialGradient(sunX, 602, 12, sunX, 602, 265);
+        centerGlow.addColorStop(0, "rgba(255,255,255,.35)");
         centerGlow.addColorStop(1, "rgba(255,255,255,0)");
         g.fillStyle = centerGlow;
-        g.fillRect(0, 470, W, H - 470);
+        g.fillRect(0, 488, W, H - 488);
         g.restore();
 
-        // 3. Row of Cute Chibi Night-Market Mascots right above the chutes
-        drawChibiMascot(g, 96, 502, .88, "#31b9ff", "#1c7be8", "cap");
-        drawChibiMascot(g, 188, 498, .92, "#ff689b", "#e0246b", "cap");
-        drawChibiMascot(g, 280, 492, 1.02, "#ffb924", "#ffe847", "crown");
-        drawChibiMascot(g, 372, 498, .92, "#46d887", "#199f57", "cap");
-        drawChibiMascot(g, 464, 502, .88, "#a664ff", "#6e29d4", "cap");
-
-        // 4. Right Launch Lane Background Channel
-        g.fillStyle = "rgba(32, 16, 48, .20)";
+        // 3. Right Launch Lane Background Channel + Inner Recessed Wall Shadow
+        g.fillStyle = "rgba(28, 12, 46, .22)";
         g.fillRect(RAIL_WALL_X, CY, RAIL_RIGHT - RAIL_WALL_X, H - CY);
 
-        // Inner vertical separator rail between lane 12 and launch track
         const railGrad = g.createLinearGradient(RAIL_WALL_X - 3, 0, RAIL_WALL_X + 3, 0);
         railGrad.addColorStop(0, "#ffe463");
         railGrad.addColorStop(.5, "#f7a800");
@@ -2533,39 +2729,84 @@
         g.roundRect(RAIL_WALL_X - 3, CY - 4, 6, CHUTE_BOTTOM - CY + 16, 3);
         g.fill();
 
-        // 5. Slanted Clear Acrylic Marble Return Ramp below the 12 chutes (like photos!)
+        // 4. Slanted Rainbow-Striped Return Bar below the 12 chutes (directly matching video & photos!)
         g.save();
+        const barLeftY = CHUTE_BOTTOM + 12;
+        const barRightY = CHUTE_BOTTOM + 36;
+        const barH = 16;
+
+        // Drop shadow under return rail
+        g.fillStyle = "rgba(46, 8, 32, .34)";
         g.beginPath();
-        g.moveTo(PLAY_LEFT, CHUTE_BOTTOM + 4);
-        g.lineTo(LANES_RIGHT, CHUTE_BOTTOM + 24);
-        g.lineTo(LANES_RIGHT, CHUTE_BOTTOM + 38);
-        g.lineTo(PLAY_LEFT, CHUTE_BOTTOM + 18);
+        g.moveTo(PLAY_LEFT, barLeftY + 5);
+        g.lineTo(LANES_RIGHT, barRightY + 5);
+        g.lineTo(LANES_RIGHT, barRightY + barH + 5);
+        g.lineTo(PLAY_LEFT, barLeftY + barH + 5);
         g.closePath();
-        const rampGrad = g.createLinearGradient(0, CHUTE_BOTTOM + 4, 0, CHUTE_BOTTOM + 38);
-        rampGrad.addColorStop(0, "rgba(255, 255, 255, .48)");
-        rampGrad.addColorStop(.45, "rgba(255, 238, 250, .20)");
-        rampGrad.addColorStop(1, "rgba(180, 45, 110, .26)");
-        g.fillStyle = rampGrad;
         g.fill();
-        g.strokeStyle = "rgba(255, 255, 255, .68)";
-        g.lineWidth = 1.6;
+
+        // Rainbow striped return bar fill
         g.beginPath();
-        g.moveTo(PLAY_LEFT, CHUTE_BOTTOM + 5);
-        g.lineTo(LANES_RIGHT, CHUTE_BOTTOM + 25);
+        g.moveTo(PLAY_LEFT, barLeftY);
+        g.lineTo(LANES_RIGHT, barRightY);
+        g.lineTo(LANES_RIGHT, barRightY + barH);
+        g.lineTo(PLAY_LEFT, barLeftY + barH);
+        g.closePath();
+        const rainbowGrad = g.createLinearGradient(PLAY_LEFT, barLeftY, LANES_RIGHT, barRightY + barH);
+        rainbowGrad.addColorStop(0, "#ff2542");
+        rainbowGrad.addColorStop(.16, "#ff8b00");
+        rainbowGrad.addColorStop(.32, "#ffe600");
+        rainbowGrad.addColorStop(.50, "#24db5a");
+        rainbowGrad.addColorStop(.68, "#16d3f0");
+        rainbowGrad.addColorStop(.84, "#3566ff");
+        rainbowGrad.addColorStop(1, "#b432ff");
+        g.fillStyle = rainbowGrad;
+        g.fill();
+        g.strokeStyle = "rgba(62, 16, 48, .55)";
+        g.lineWidth = 1.4;
+        g.stroke();
+
+        // Glossy top bevel edge highlight along the sloped rainbow bar
+        g.strokeStyle = "rgba(255, 255, 255, .75)";
+        g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(PLAY_LEFT + 2, barLeftY + 1.5);
+        g.lineTo(LANES_RIGHT - 2, barRightY + 1.5);
+        g.stroke();
+
+        // Mounting screws at both ends of the rainbow return rail
+        for (const [sx, sy] of [[PLAY_LEFT + 12, barLeftY + barH / 2 + .5], [LANES_RIGHT - 12, barRightY + barH / 2 - .5]]) {
+          g.fillStyle = "#e6eef8";
+          g.beginPath(); g.arc(sx, sy, 3.1, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = "#52606e";
+          g.lineWidth = .9;
+          g.stroke();
+        }
+        g.restore();
+
+        // Subtle inner recessed bevel shadow along the inner acrylic walls
+        g.save();
+        g.strokeStyle = "rgba(35, 16, 4, .24)";
+        g.lineWidth = 8;
+        g.beginPath();
+        g.moveTo(PLAY_LEFT, H);
+        g.lineTo(PLAY_LEFT, CY);
+        g.ellipse(CX, CY, RX, RY, 0, Math.PI, 0, false);
+        g.lineTo(RAIL_RIGHT, H);
         g.stroke();
         g.restore();
 
         g.restore();
 
-        // 6. Molded Yellow Inner Arch Frame around Playfield (like the photo's yellow arch rail!)
+        // 5. Deep 3D Molded Yellow Inner Arch Frame & Acrylic Liner around Playfield
         g.save();
-        g.strokeStyle = "#8d5800";
-        g.lineWidth = 14;
+        g.strokeStyle = "#7a4a00";
+        g.lineWidth = 16;
         g.beginPath();
-        g.moveTo(PLAY_LEFT - 5, H + 4);
-        g.lineTo(PLAY_LEFT - 5, CY);
-        g.ellipse(CX, CY, RX + 5, RY + 5, 0, Math.PI, 0, false);
-        g.lineTo(RAIL_RIGHT + 5, H + 4);
+        g.moveTo(PLAY_LEFT - 6, H + 4);
+        g.lineTo(PLAY_LEFT - 6, CY);
+        g.ellipse(CX, CY, RX + 6, RY + 6, 0, Math.PI, 0, false);
+        g.lineTo(RAIL_RIGHT + 6, H + 4);
         g.stroke();
 
         const archGrad = g.createLinearGradient(0, 0, W, 0);
@@ -2692,9 +2933,106 @@
         ctx.restore();
       }
 
+      function drawArchLedStrip(now) {
+        const t = now * 0.001;
+        let palette;
+        if (state === "idle") {
+          palette = { mode: "idle", core: "#e8fff1", mid: "#17f06b", wash: "rgba(18, 240, 108, 0.34)", halo: "rgba(24, 245, 114, 0.72)" };
+        } else if (state === "rolling") {
+          palette = { mode: "rolling", core: "#fff9d6", mid: "#ffad18", wash: "rgba(255, 178, 28, 0.40)", halo: "rgba(255, 186, 36, 0.85)" };
+        } else if (state === "settling" && lastOutcome === "win") {
+          palette = { mode: "win", core: "#fff3cc", mid: "#ff351c", wash: "rgba(255, 58, 22, 0.46)", halo: "rgba(255, 62, 24, 0.90)" };
+        } else if (state === "settling") {
+          palette = { mode: "lose", core: "#c8ffe0", mid: "#28b86a", wash: "rgba(40, 184, 106, 0.20)", halo: "rgba(40, 184, 106, 0.48)" };
+        } else {
+          palette = { mode: "active", core: "#fff6cc", mid: "#ffaa14", wash: "rgba(255, 172, 24, 0.36)", halo: "rgba(255, 180, 32, 0.80)" };
+        }
+
+        ctx.save();
+        // Clip LED bloom to interior glass cavity
+        ctx.beginPath();
+        ctx.moveTo(PLAY_LEFT, H);
+        ctx.lineTo(PLAY_LEFT, CY);
+        ctx.ellipse(CX, CY, RX, RY, 0, Math.PI, 0, false);
+        ctx.lineTo(RAIL_RIGHT, H);
+        ctx.closePath();
+        ctx.clip();
+
+        ctx.globalCompositeOperation = "lighter";
+
+        // 1. Soft neon wall wash radiating inward onto the inner acrylic walls
+        ctx.lineCap = "round";
+        ctx.strokeStyle = palette.wash;
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.moveTo(PLAY_LEFT + 1, H - 10);
+        ctx.lineTo(PLAY_LEFT + 1, CY);
+        ctx.ellipse(CX, CY, RX - 1, RY - 1, 0, Math.PI, 0, false);
+        ctx.lineTo(RAIL_RIGHT - 1, H - 10);
+        ctx.stroke();
+
+        ctx.strokeStyle = palette.halo;
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(PLAY_LEFT + 2, 275);
+        ctx.lineTo(PLAY_LEFT + 2, CY);
+        ctx.ellipse(CX, CY, RX - 2, RY - 2, 0, Math.PI, 0, false);
+        ctx.lineTo(RAIL_RIGHT - 2, 275);
+        ctx.stroke();
+
+        // 2. White LED strip backing ribbon + 36 individual SMD diodes along arch
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = "rgba(255, 255, 255, .45)";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(PLAY_LEFT + 3, 272);
+        ctx.lineTo(PLAY_LEFT + 3, CY);
+        ctx.ellipse(CX, CY, RX - 3, RY - 3, 0, Math.PI, 0, false);
+        ctx.lineTo(RAIL_RIGHT - 3, 272);
+        ctx.stroke();
+
+        const chaseIdx = Math.floor(t * 16);
+        for (let i = 0; i < ARCH_LED_POINTS.length; i++) {
+          const pt = ARCH_LED_POINTS[i];
+          let strength = 1;
+          if (palette.mode === "rolling") {
+            const phase = (i + chaseIdx) % 4;
+            strength = phase === 0 ? 1 : phase === 1 ? 0.85 : 0.26;
+          } else if (palette.mode === "win") {
+            strength = 0.35 + 0.65 * Math.abs(Math.sin(t * 12 + i * 0.45));
+          } else if (palette.mode === "idle") {
+            strength = 0.78 + 0.22 * Math.sin(t * 2.8 - i * 0.32);
+          } else if (palette.mode === "active") {
+            strength = 0.82 + 0.18 * Math.sin(t * 4.5 - i * 0.4);
+          } else {
+            strength = 0.55;
+          }
+
+          ctx.globalCompositeOperation = "lighter";
+          ctx.globalAlpha = strength;
+          const diodeGlow = ctx.createRadialGradient(pt.x, pt.y, 1, pt.x, pt.y, 14);
+          diodeGlow.addColorStop(0, palette.core);
+          diodeGlow.addColorStop(.38, palette.mid);
+          diodeGlow.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = diodeGlow;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 14, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalCompositeOperation = "source-over";
+          ctx.globalAlpha = Math.max(.45, strength);
+          ctx.fillStyle = strength > 0.6 ? palette.core : palette.mid;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
       function draw() {
         ctx.clearRect(0, 0, W, H);
         ctx.drawImage(bgCanvas, 0, 0, W, H);
+        drawArchLedStrip(performance.now());
 
         // One-way wire gate at top exit of launch lane
         ctx.save();
@@ -2731,38 +3069,41 @@
           ctx.fillStyle = lit ? "rgba(255, 65, 90, .28)" : "rgba(255, 236, 200, .18)";
           ctx.fillRect(lx + 4, CHUTE_TOP + 6, LANE_W - 8, CHUTE_BOTTOM - CHUTE_TOP - 8);
 
-          // Vertical shiny steel leaf contact strip inside each chute (matches YouTube frame!)
+          // Vertical shiny steel leaf contact strip inside each chute
           const strip = ctx.createLinearGradient(cx - 3.5, 0, cx + 3.5, 0);
           strip.addColorStop(0, "#758291");
           strip.addColorStop(.45, "#f2f7fc");
           strip.addColorStop(1, "#4e5864");
           ctx.fillStyle = strip;
-          ctx.fillRect(cx - 3, CHUTE_TOP + 32, 6, CHUTE_BOTTOM - CHUTE_TOP - 54);
+          ctx.fillRect(cx - 3, CHUTE_TOP + 34, 6, CHUTE_BOTTOM - CHUTE_TOP - 54);
 
-          // Embedded Red LED Indicator inside upper slot opening (matches photo!)
+          // Enlarged Embedded Red LED Indicator (r=10 socket) inside upper slot opening
+          const ledY = CHUTE_TOP + 22;
           if (lit) {
-            const bloom = ctx.createRadialGradient(cx, CHUTE_TOP + 24, 2, cx, CHUTE_TOP + 24, 26);
-            bloom.addColorStop(0, "rgba(255, 248, 195, 1)");
-            bloom.addColorStop(.32, "rgba(255, 42, 58, .92)");
-            bloom.addColorStop(1, "rgba(255, 42, 58, 0)");
+            const bloom = ctx.createRadialGradient(cx, ledY, 2, cx, ledY, 29);
+            bloom.addColorStop(0, "rgba(255, 250, 200, 1)");
+            bloom.addColorStop(.34, "rgba(255, 36, 52, .94)");
+            bloom.addColorStop(1, "rgba(255, 36, 52, 0)");
             ctx.fillStyle = bloom;
-            ctx.fillRect(lx - 8, CHUTE_TOP - 4, LANE_W + 16, 56);
+            ctx.fillRect(lx - 10, CHUTE_TOP - 6, LANE_W + 20, 58);
           }
 
-          // LED socket bezel
-          ctx.fillStyle = "#2b0c18";
-          ctx.beginPath(); ctx.arc(cx, CHUTE_TOP + 24, 9, 0, Math.PI * 2); ctx.fill();
+          // Chrome + dark reflector socket bezel (r=10)
+          ctx.fillStyle = "#5b6573";
+          ctx.beginPath(); ctx.arc(cx, ledY, 10.6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#260914";
+          ctx.beginPath(); ctx.arc(cx, ledY, 9.6, 0, Math.PI * 2); ctx.fill();
 
           if (lit) {
-            const bulb = ctx.createRadialGradient(cx - 1.5, CHUTE_TOP + 22.5, 1, cx, CHUTE_TOP + 24, 7.6);
-            bulb.addColorStop(0, "#fffbe0");
-            bulb.addColorStop(.45, "#ff3344");
+            const bulb = ctx.createRadialGradient(cx - 1.8, ledY - 1.8, 1.2, cx, ledY, 8.6);
+            bulb.addColorStop(0, "#fffce6");
+            bulb.addColorStop(.45, "#ff2e40");
             bulb.addColorStop(1, "#a60016");
             ctx.fillStyle = bulb;
-            ctx.beginPath(); ctx.arc(cx, CHUTE_TOP + 24, 7.5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(cx, ledY, 8.4, 0, Math.PI * 2); ctx.fill();
           } else {
             ctx.fillStyle = "#4d1320";
-            ctx.beginPath(); ctx.arc(cx, CHUTE_TOP + 24, 6.4, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(cx, ledY, 7.2, 0, Math.PI * 2); ctx.fill();
           }
 
           // Lane number label near bottom
@@ -2925,10 +3266,19 @@
       });
       resetBtn.addEventListener("click", reset);
       window.addEventListener("resize", resizeCanvas);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          clearTimeout(ambientTimer);
+          ambientTimer = null;
+        } else {
+          scheduleAmbientLeds();
+        }
+      });
 
       resizeCanvas();
       updateUI();
       draw();
+      scheduleAmbientLeds();
     })();
   </script>
 </body>
