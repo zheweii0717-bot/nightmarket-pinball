@@ -527,7 +527,7 @@
     }
     .hopper-ball {
       position: absolute;
-      width: 14px; height: 14px;
+      width: 17px; height: 17px;
       border-radius: 50%;
       background: radial-gradient(circle at 32% 28%, #fff, #cdd8e5 55%, #4d5a68 100%);
       opacity: 0;
@@ -928,8 +928,8 @@
     }
     .tray-marble {
       position: absolute;
-      width: 15px;
-      height: 15px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: radial-gradient(circle at 32% 28%, #ffffff 0%, #dce7f5 45%, #7e92a8 82%, #3a4654 100%);
       box-shadow: 0 2px 4px rgba(60, 5, 26, .6);
@@ -1516,7 +1516,7 @@
               <li>按左下角發光圓鈕（或點投珠口／進珠杯）投入1顆啟動跑燈</li>
               <li>再按一次同顆圓鈕「停燈」，決定倍率與紅燈亮洞</li>
               <li>倍率確定後可長按上方投珠口／進珠杯或用按鈕追加（最多199顆）</li>
-              <li>往下拉右側拉桿（或滑動右球道／按空白鍵）控制力道，放開發射</li>
+              <li>往下拉右側拉桿（或滑動右球道／按空白鍵）控制力道，放開發射；拉太輕或拉到底太大力都會彈回原軌道</li>
               <li>落進亮紅燈的球道即獲投珠×倍率；連過五關加送100顆＋獎金翻倍</li>
             </ol>
           </div>
@@ -1720,6 +1720,26 @@
       const WOB_HZ = 1.3;
       const KEY_RATE = 0.8;
       const DING_FREQS = [1568, 1760, 1976, 2349];
+      const BALL_R = 11;
+
+      // Rubber rebound stopper (反彈膠) at the far-left end of the arch guide rail:
+      // over-powered shots slam into it and roll back along the rail into the launch lane
+      const STOPPER_THETA = 168 * Math.PI / 180;
+      const STOPPER_R = 9;
+      const STOPPER_E = 0.78;
+      const STOPPER_CAPTURE_V = 90;
+      const RAIL_RETURN_K = 0.22;
+      const STOPPER = (() => {
+        const ph = -STOPPER_THETA;
+        const px = CX + Math.cos(ph) * RX;
+        const py = CY + Math.sin(ph) * RY;
+        let nx = Math.cos(ph) / RX;
+        let ny = Math.sin(ph) / RY;
+        const nl = Math.hypot(nx, ny) || 1;
+        nx /= nl;
+        ny /= nl;
+        return { x: px - nx * (STOPPER_R + 1), y: py - ny * (STOPPER_R + 1), nx, ny, ang: Math.atan2(ny, nx), hitFlash: 0 };
+      })();
 
       let chargeStart = 0;
       let pullRaw = 0;
@@ -1747,7 +1767,7 @@
       const history = [];
       const trayMarbles = [];
 
-      // Authentic sparser pin layout with >= 24px clearance everywhere + upper-left rebound deflector:
+      // Authentic sparser pin layout sized for bigger chrome marbles (BALL_R=11, diameter=22px, >=29px gap everywhere):
       // 8 curved arch red pins + 5 upper red deflectors + 36 slender steel nails + 11 chute tips
       const pegs = [];
       for (let k = 0; k < 8; k++) {
@@ -1761,17 +1781,17 @@
           hitFlash: 0
         });
       }
-      for (const [x, y] of [[57, 178], [132, 188], [222, 178], [318, 178], [416, 186]]) {
+      for (const [x, y] of [[62, 178], [132, 188], [222, 178], [318, 178], [416, 186]]) {
         pegs.push({ x, y, r: 4.6, kind: "red", hitFlash: 0 });
       }
       for (const [rowIdx, y] of [256, 336, 424].entries()) {
-        const startX = rowIdx % 2 === 0 ? 58 : 84;
-        const endX = rowIdx % 2 === 0 ? 496 : 474;
+        const startX = rowIdx % 2 === 0 ? 62 : 86;
+        const endX = rowIdx % 2 === 0 ? 494 : 470;
         for (let x = startX; x <= endX; x += 48) {
           pegs.push({ x, y, r: 3.2, kind: "steel", hitFlash: 0 });
         }
       }
-      for (const x of [58, 134, 214, 294, 374, 454, 498]) {
+      for (const x of [62, 138, 216, 294, 372, 450, 494]) {
         pegs.push({ x, y: 486, r: 3.2, kind: "steel", hitFlash: 0 });
       }
       for (let i = 1; i < LANES; i++) {
@@ -2165,6 +2185,7 @@
         ambientTimer = null;
         state = "launching";
         gateAngle = 0;
+        STOPPER.hitFlash = 0;
         physAccum = 0;
         const jitter = 1 + (Math.random() - .5) * 0.012;
         const v0 = (V_MIN + (V_MAX - V_MIN) * power) * jitter;
@@ -2175,8 +2196,10 @@
           vy: -v0,
           omega: 0,
           angle: 0,
-          r: 9,
+          r: BALL_R,
           clearedGate: false,
+          returning: false,
+          overshot: false,
           flyT: 0,
           stallT: 0,
           trail: []
@@ -2223,6 +2246,10 @@
         }
 
         // Decay nail hit flashes & gate angle smoothly in real time
+        if (STOPPER.hitFlash > 0) {
+          STOPPER.hitFlash = Math.max(0, STOPPER.hitFlash - 4.5 * dtSec);
+          anyEffect = true;
+        }
         for (const p of pegs) {
           if (p.hitFlash > 0) {
             p.hitFlash = Math.max(0, p.hitFlash - 6.5 * dtSec);
@@ -2256,19 +2283,90 @@
         ball.angle += ball.omega * dt;
         ball.flyT += dt;
 
+        // Over-powered ball rolling back clockwise along the outer arch rail toward the launch lane
+        if (ball.returning) {
+          const rxe = RX - ball.r;
+          const rye = RY - ball.r;
+          const ph = Math.atan2((ball.y - CY) / rye, (ball.x - CX) / rxe);
+          ball.x = CX + Math.cos(ph) * rxe;
+          ball.y = CY + Math.sin(ph) * rye;
+          let tx = -Math.sin(ph) * rxe;
+          let ty = Math.cos(ph) * rye;
+          const tl = Math.hypot(tx, ty) || 1;
+          tx /= tl;
+          ty /= tl;
+          const vt = (ball.vx * tx + ball.vy * ty) * Math.exp(-RAIL_RETURN_K * dt);
+          ball.vx = vt * tx;
+          ball.vy = vt * ty;
+          ball.omega = vt / ball.r;
+          if (vt <= 0) {
+            // Ran out of energy climbing back up the arch: drops off the rail into the playfield
+            ball.returning = false;
+          } else if (ph > -0.16 && ball.x > RAIL_WALL_X + 3 + ball.r - 2) {
+            // Made it all the way back over the top: drops through the flap into the launch lane
+            ball.returning = false;
+            ball.clearedGate = false;
+            ball.overshot = true;
+            gateAngle = .58;
+            playWallThud(260);
+          }
+          if (ball.returning) return;
+        }
+
         if (!ball.clearedGate && ball.x < 524 && ball.y < 168) {
           ball.clearedGate = true;
           gateAngle = .58;
         }
 
-        // Authentic launch-lane roll-back if weak shot never cleared the one-way gate
+        // Ball rolled back down the launch lane to the plunger: weak shot, or over-powered rebound
         if (!ball.clearedGate && ball.flyT > 0.15 && ball.x > RAIL_WALL_X && ball.y >= LAUNCH_Y && ball.vy > 0) {
+          const overshot = ball.overshot;
           ball = null;
           state = "locked";
           playWallThud(220);
-          setStatus("力道太輕，彈珠滾回發射座！請往下多拉一點再放開");
+          setStatus(overshot
+            ? "力道太大！彈珠撞到左上反彈膠，又滾回發射軌道，請收一點力再拉"
+            : "力道太輕，彈珠滾回發射座！請往下多拉一點再放開");
+          if (overshot) showToast("太大力・彈回軌道");
           updateUI();
           return;
+        }
+
+        // Rubber rebound stopper at the far-left end of the arch rail
+        if (ball.clearedGate && ball.y < CY + 40) {
+          const dx = ball.x - STOPPER.x;
+          const dy = ball.y - STOPPER.y;
+          const min = ball.r + STOPPER_R;
+          const d2 = dx * dx + dy * dy;
+          if (d2 > 0 && d2 < min * min) {
+            const d = Math.sqrt(d2);
+            const nx = dx / d;
+            const ny = dy / d;
+            ball.x = STOPPER.x + nx * (min + 0.05);
+            ball.y = STOPPER.y + ny * (min + 0.05);
+            const vn = ball.vx * nx + ball.vy * ny;
+            if (vn < 0) {
+              ball.vx -= (1 + STOPPER_E) * vn * nx;
+              ball.vy -= (1 + STOPPER_E) * vn * ny;
+              STOPPER.hitFlash = 1;
+              playWallThud(-vn);
+              tone(240, .06, "sine", Math.min(.04, .012 + (-vn / 1400) * .03));
+              // Hard enough to stay pressed on the rail: rolls back clockwise toward the launch lane
+              const rxe = RX - ball.r;
+              const rye = RY - ball.r;
+              const u = (ball.x - CX) / rxe;
+              const v = (ball.y - CY) / rye;
+              const ph = Math.atan2(v, u);
+              let tx = -Math.sin(ph) * rxe;
+              let ty = Math.cos(ph) * rye;
+              const tl = Math.hypot(tx, ty) || 1;
+              tx /= tl;
+              ty /= tl;
+              if (ball.vx * tx + ball.vy * ty > STOPPER_CAPTURE_V && Math.hypot(u, v) > 0.9) {
+                ball.returning = true;
+              }
+            }
+          }
         }
 
         // Resolve nail & divider-cap collisions with 2D Z-spin & tangential friction (ENSCON: rest=0.42, fric=0.02)
@@ -2662,6 +2760,7 @@
         state = "idle";
         ball = null;
         gateAngle = 0;
+        STOPPER.hitFlash = 0;
         history.length = 0;
         trayMarbles.length = 0;
         chargeStart = 0;
@@ -3100,6 +3199,50 @@
         g.restore();
       }
 
+      function drawRubberStopper() {
+        // Black rubber rebound block bolted to the end of the left arch rail (反彈膠)
+        const { x, y, ang, hitFlash } = STOPPER;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(ang);
+        ctx.fillStyle = "rgba(40, 14, 4, .35)";
+        ctx.beginPath();
+        ctx.roundRect(-STOPPER_R + 2, -STOPPER_R - 2 + 3, STOPPER_R * 2 + 2, STOPPER_R * 2 + 4, 5);
+        ctx.fill();
+        const rub = ctx.createLinearGradient(-STOPPER_R, -STOPPER_R, STOPPER_R, STOPPER_R);
+        rub.addColorStop(0, "#5a5f68");
+        rub.addColorStop(.45, "#24272d");
+        rub.addColorStop(1, "#0d0e11");
+        ctx.fillStyle = rub;
+        ctx.beginPath();
+        ctx.roundRect(-STOPPER_R, -STOPPER_R - 2, STOPPER_R * 2 + 2, STOPPER_R * 2 + 4, 5);
+        ctx.fill();
+        // Red rubber strike face pointing back up the rail toward incoming balls
+        ctx.fillStyle = "#e0262f";
+        ctx.beginPath();
+        ctx.roundRect(-STOPPER_R, STOPPER_R - 2.5, STOPPER_R * 2 + 2, 4.5, 2);
+        ctx.fill();
+        // Chrome mounting screw
+        const sc = ctx.createRadialGradient(2, -1.5, .4, 3, 0, 3.2);
+        sc.addColorStop(0, "#ffffff");
+        sc.addColorStop(.6, "#c3cdd8");
+        sc.addColorStop(1, "#56616d");
+        ctx.fillStyle = sc;
+        ctx.beginPath(); ctx.arc(3, 0, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#3e4650";
+        ctx.lineWidth = .9;
+        ctx.beginPath(); ctx.moveTo(1.2, 0); ctx.lineTo(4.8, 0); ctx.stroke();
+        if (hitFlash > 0) {
+          ctx.globalAlpha = hitFlash * .8;
+          ctx.strokeStyle = "#fff5a8";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(0, 0, STOPPER_R + 4 + (1 - hitFlash) * 8, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
       function drawRedBumperPeg(x, y, hitFlash) {
         // Diagonal cast shadow on board
         ctx.save();
@@ -3313,6 +3456,7 @@
         ctx.restore();
 
         // Draw 3D upright red bumper pegs & thin steel nails sorted top-to-bottom
+        drawRubberStopper();
         for (const p of pegs) {
           if (p.kind === "cap") continue;
           if (p.kind === "red") drawRedBumperPeg(p.x, p.y, p.hitFlash);
@@ -3485,7 +3629,7 @@
         ctx.restore();
 
         // Ready steel marble resting on striker before launch, or active flying chrome marble
-        const activeBall = ball || (state !== "settling" ? { x: LAUNCH_X, y: strikerY - 9, r: 9, angle: 0, trail: [] } : null);
+        const activeBall = ball || (state !== "settling" ? { x: LAUNCH_X, y: strikerY - BALL_R, r: BALL_R, angle: 0, trail: [] } : null);
         if (activeBall) {
           if (activeBall.trail?.length) {
             activeBall.trail.forEach((t, idx) => {
@@ -3504,9 +3648,10 @@
           ctx.ellipse(activeBall.x + 2.8, activeBall.y + 3.8, activeBall.r * .98, activeBall.r * .86, .2, 0, Math.PI * 2);
           ctx.fill();
 
-          // Multi-layered chrome steel marble reflection
+          // Multi-layered chrome steel marble reflection (highlights scale with marble size)
+          const hs = activeBall.r / 9;
           const bg = ctx.createRadialGradient(
-            activeBall.x - 3.2, activeBall.y - 3.6, .8,
+            activeBall.x - 3.2 * hs, activeBall.y - 3.6 * hs, .8,
             activeBall.x, activeBall.y, activeBall.r + 1.2
           );
           bg.addColorStop(0, "#ffffff");
@@ -3533,18 +3678,18 @@
 
           // Subtle rotating specular micro-glint from 2D Z-spin
           if (activeBall.angle) {
-            const gx = activeBall.x + Math.cos(activeBall.angle) * 4.2;
-            const gy = activeBall.y + Math.sin(activeBall.angle) * 4.2;
+            const gx = activeBall.x + Math.cos(activeBall.angle) * 4.2 * hs;
+            const gy = activeBall.y + Math.sin(activeBall.angle) * 4.2 * hs;
             ctx.fillStyle = "rgba(255, 255, 255, .42)";
             ctx.beginPath();
-            ctx.arc(gx, gy, 1.5, 0, Math.PI * 2);
+            ctx.arc(gx, gy, 1.5 * hs, 0, Math.PI * 2);
             ctx.fill();
           }
 
           // Sharp overhead studio catchlight dot + crisp metal rim
           ctx.fillStyle = "#ffffff";
           ctx.beginPath();
-          ctx.arc(activeBall.x - 3.1, activeBall.y - 3.4, 2.2, 0, Math.PI * 2);
+          ctx.arc(activeBall.x - 3.1 * hs, activeBall.y - 3.4 * hs, 2.2 * hs, 0, Math.PI * 2);
           ctx.fill();
           ctx.strokeStyle = "rgba(255,255,255,.72)";
           ctx.lineWidth = .85;
